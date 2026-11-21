@@ -44,9 +44,9 @@ script to Unity. The editor script below goes through the selected mesh and list
 [vertices](Glossary#user-content-vertex) get no *normal* change in Unity.<sup>[[3]](#user-content-sources)</sup> Those
 vertices keep the lighting they had at rest, which is a problem only where the *shape* bends or turns them.
 
-1. Save the script below as `BlendShapeNormalsCheck.cs` in an
-   [Editor folder](https://docs.unity3d.com/2022.3/Documentation/Manual/SpecialFolders.html): a folder named `Editor`,
-   anywhere inside your project's **Assets** folder.
+1. Save the script below as `BlendShapeNormalsCheck.cs` in a
+   [folder named `Editor`](https://docs.unity3d.com/2022.3/Documentation/Manual/SpecialFolders.html), anywhere inside
+   your project's **Assets** folder.
 2. Select the avatar's body: the object with the **Skinned Mesh Renderer**.
 3. In Unity's menu bar, choose **Tools → Check Blend Shape Normals**.
 4. Read the list in the [Console](https://docs.unity3d.com/2022.3/Documentation/Manual/Console.html) window.

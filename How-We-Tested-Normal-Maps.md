@@ -55,8 +55,7 @@ matches the mesh of the **Beauty** *bake*.
 
 **In Unity**, each FBX was imported with each
 [import setting](https://docs.unity3d.com/2022.3/Documentation/Manual/FBXImporter-Model.html) we tested. Then Unity's
-GPU (the graphics card) drew each imported mesh flat in UV space, with its map. It used a shader (a program that draws
-a surface) built from the
+GPU (the graphics card) drew each imported mesh flat in UV space, with its map. It used a shader built from the
 [Standard shader](https://docs.unity3d.com/2022.3/Documentation/Manual/shader-StandardShader.html)'s own *normal-map*
 code. Because the mesh is drawn flat like this, each output pixel is one texel of the map, and holds the *normal* the
 Standard shader lights that point with.<sup>[[2]](#user-content-sources)</sup> We compared that with the *normal* the

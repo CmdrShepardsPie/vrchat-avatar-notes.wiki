@@ -1,10 +1,8 @@
-**The rule: [*bake*](Glossary#user-content-bake) on the exact model you export, and leave the model's
-[import settings](https://docs.unity3d.com/2022.3/Documentation/Manual/FBXImporter-Model.html) in Unity at their
-defaults.** *Baking* is how Blender makes a [*normal map*](Glossary#user-content-normal-map), and a map is made to fit
-the model it was *baked* on. So the model you export has to be that same object, with the same
-[UVs](Glossary#user-content-uv) and the same [triangles](Glossary#user-content-quad-triangle-and-triangulating):
-either keep the quads in both, or split the model into triangles once and use that copy for
-both.<sup>[[1]](#user-content-sources)</sup>
+**The rule: [*bake*](Glossary#user-content-bake) on the exact model you export, and leave the model's [import settings](https://docs.unity3d.com/2022.3/Documentation/Manual/FBXImporter-Model.html) in Unity at their defaults.**
+A [*normal map*](Glossary#user-content-normal-map) is made to fit the model it was *baked* on. So the model you export
+has to be that same object, with the same [UVs](Glossary#user-content-uv) and the same
+[triangles](Glossary#user-content-quad-triangle-and-triangulating): either keep the quads in both, or split the model
+into triangles once and use that copy for both.<sup>[[1]](#user-content-sources)</sup>
 
 This page is the step-by-step checklist, from one choice you make before you start to checking the result in Unity.
 For why all this matters, see [*Normal maps* that light differently in Unity](Normal-Maps-and-Tangents).

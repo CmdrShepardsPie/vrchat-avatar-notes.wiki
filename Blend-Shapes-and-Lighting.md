@@ -1,7 +1,6 @@
 **Sometimes a [*blend shape*](Glossary#user-content-shape) changes your avatar's shape in Unity, but not its lighting.**
-A *blend shape* is a saved change to the model, such as a blink or a smile, that you can turn on and off. When this
-problem happens, the surface moves as it should, but Unity goes on lighting it as if it hadn't moved. This means a body
-*shape* can look strangely flat, or shine in places where it shouldn't, and the bumps from a
+When this problem happens, the surface moves as it should, but Unity goes on lighting it as if it hadn't moved. This
+means a body *shape* can look strangely flat, or shine in places where it shouldn't, and the bumps from a
 [*normal map*](Glossary#user-content-normal-map) can catch the light from the wrong direction. The same *shape* looks
 fine in Blender, so it's easy to miss if that's where you check your work.<sup>[[1]](#user-content-sources)</sup>
 
@@ -35,8 +34,7 @@ in use.
 ### If the *shape* is always on: make it part of the mesh
 
 This fix is for a *shape* you never animate, such as a body *shape* that you set once and leave on. Instead of keeping
-it as a *blend shape*, you [*bake*](Glossary#user-content-bake) it into the mesh in Blender, so that it becomes a
-permanent part of the model.
+it as a *blend shape*, you [*bake*](Glossary#user-content-bake) it into the mesh in Blender.
 
 1. Open your model in Blender 5.1 or newer, and select the mesh.
 2. In the [**Shape Keys** panel](https://docs.blender.org/manual/en/5.1/animation/shape_keys/shape_keys_panel.html), set

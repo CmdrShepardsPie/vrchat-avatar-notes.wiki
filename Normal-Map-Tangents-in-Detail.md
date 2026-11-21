@@ -21,14 +21,13 @@ default.<sup>[[2]](#user-content-sources)</sup> In such a map, each pixel stores
 rather than a fixed direction. Red and green tilt the [*normal*](Glossary#user-content-normal) along two directions in
 the surface: the ***tangent*** and the **bitangent**, which follow the [UV map](Glossary#user-content-uv). Blue is how
 much of it stays along the surface's own
-***normal***.<sup>[[2]](#user-content-sources)[[3]](#user-content-sources)</sup> Together, these three directions are
-the [*tangent frame*](Glossary#user-content-frame).
+***normal***.<sup>[[2]](#user-content-sources)[[3]](#user-content-sources)</sup>
 
-The program that shows the map rebuilds the direction from that *frame*: red × *tangent* + green × bitangent + blue ×
-*normal*, then scaled back to length 1.<sup>[[3]](#user-content-sources)</sup> So if that program works out a different
-*frame* from the one the baker used, it reads the same pixel as a different direction. Blender *bakes* with green
-pointing up, the way Unity expects it, so the green channel doesn't need flipping for
-Unity.<sup>[[2]](#user-content-sources)[[4]](#user-content-sources)</sup>
+The program that shows the map rebuilds the direction from the [*tangent frame*](Glossary#user-content-frame): red ×
+*tangent* + green × bitangent + blue × *normal*, then scaled back to length 1.<sup>[[3]](#user-content-sources)</sup> So
+if that program works out a different *frame* from the one the baker used, it reads the same pixel as a different
+direction. Blender *bakes* with green pointing up, the way Unity expects it, so the green channel doesn't need flipping
+for Unity.<sup>[[2]](#user-content-sources)[[4]](#user-content-sources)</sup>
 
 The picture below shows what the map does, in Unity. On the left is our coarse test monkey with no *normal map*. In the
 middle is the same mesh with the map *baked* from a detailed sculpt, and on the right is the sculpt itself. The map

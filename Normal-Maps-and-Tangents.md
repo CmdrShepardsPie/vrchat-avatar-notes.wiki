@@ -1,8 +1,7 @@
 **A [*normal map*](Glossary#user-content-normal-map) made in Blender can look slightly different in Unity: faint creases
-or soft stripes along the lines between [triangles](Glossary#user-content-quad-triangle-and-triangulating).** A
-*normal map* is an image that adds small bumps and detail to a model's surface. These creases and stripes can appear
-when the model you export to Unity isn't exactly the model you [*baked*](Glossary#user-content-bake) the map on, for
-example when only one of them was split into
+or soft stripes along the lines between [triangles](Glossary#user-content-quad-triangle-and-triangulating).** These
+creases and stripes can appear when the model you export to Unity isn't exactly the model you
+[*baked*](Glossary#user-content-bake) the map on, for example when only one of them was split into
 triangles.<sup>[[1]](#user-content-sources)[[2]](#user-content-sources)</sup>
 
 ![One sculpt and one low-poly monkey, six ways in Unity: the sculpt itself; the monkey baked and exported as quads;
@@ -44,10 +43,9 @@ to check the result.
 
 ## Why it happens
 
-A *normal map* doesn't store fixed directions. Instead, each pixel says which way, and how far, to tilt the surface at
-that point. The tilt is measured against three directions at that point, called its
-[*tangent frame*](Glossary#user-content-frame). One of them is the surface's [*normal*](Glossary#user-content-normal),
-and the other two run along the surface.
+A *normal map* doesn't store fixed directions. Instead, each pixel says which way, and how far, to tilt the surface's
+[*normal*](Glossary#user-content-normal) at that point. The tilt is measured against the
+[*tangent frame*](Glossary#user-content-frame) there.
 
 Blender and Unity each work that *frame* out from the [mesh](Glossary#user-content-mesh), using its *normals*, its
 [UVs](Glossary#user-content-uv) and how its *faces* are split into triangles. This means a *normal map* lights exactly
@@ -56,10 +54,9 @@ Unity works out a different *frame* in places, and so reads parts of the map as 
 then appear along the triangle [*edges*](Glossary#user-content-edge), which Blender doesn't
 show.<sup>[[1]](#user-content-sources)[[2]](#user-content-sources)</sup>
 
-Of the two directions along the surface, the one that follows the image's left-to-right axis is called the
-[*tangent*](Glossary#user-content-tangent). Blender's
-[baker](https://docs.blender.org/manual/en/5.1/render/cycles/baking.html) and Unity both work out the *tangents* with
-the same standard method, [MikkTSpace](Glossary#user-content-mikktspace), so on the same mesh they agree almost
+Blender's [baker](https://docs.blender.org/manual/en/5.1/render/cycles/baking.html) and Unity both work out the
+[*tangents*](Glossary#user-content-tangent) with the same method, [MikkTSpace](Glossary#user-content-mikktspace), so on
+the same mesh they agree almost
 exactly.<sup>[[1]](#user-content-sources)[[4]](#user-content-sources)[[5]](#user-content-sources)</sup>
 
 Splitting quads into triangles changes the mesh, though, and with it the *tangents*. On our test model, it moved them
