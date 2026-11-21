@@ -11,3 +11,8 @@
 - [In detail](Normal-Map-Tangents-in-Detail)
 - [Baking for Unity](Baking-Normal-Maps-for-Unity)
 - [How we tested it](How-We-Tested-Normal-Maps)
+
+**Quads, triangles and textures**
+- [The short version](Quads-Triangles-and-Textures)
+- [In detail](Quad-Splitting-in-Detail)
+- [How we tested it](How-We-Tested-Quad-Splitting)

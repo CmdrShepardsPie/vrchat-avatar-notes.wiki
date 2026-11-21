@@ -24,3 +24,9 @@ Each topic has a main article that explains the problem and the fix, with more p
   - [*Baking* *normal maps* for Unity](Baking-Normal-Maps-for-Unity): a step-by-step checklist for Blender and Unity,
     and how to check the result.
   - [How we tested it](How-We-Tested-Normal-Maps): the method, the checks and what we did not test.
+- [Textures that bend between Blender, Substance Painter and Unity](Quads-Triangles-and-Textures): why a texture
+  painted in one program can bend inside the [quads](Glossary#user-content-quad-triangle-and-triangulating) in
+  another, and how triangulating once in Blender fixes it.
+  - [Quad splitting in detail](Quad-Splitting-in-Detail): how Blender, Unity and Substance 3D Painter each split a
+    quad, what corner order is, and how to see and change it in Blender.
+  - [How we tested it](How-We-Tested-Quad-Splitting): the test meshes, the measurements and what we did not test.
