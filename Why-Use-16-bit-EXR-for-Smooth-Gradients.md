@@ -179,6 +179,12 @@ a *bake* saved from Blender's default new image was such a PNG, because it's tra
 single **RGBA Half** texture, though, is over the Excellent limit on its own. These are Unity's figures, which we didn't
 check against VRChat's own count.<sup>[[1]](#user-content-sources)</sup>
 
+A bigger 8-bit texture doesn't add the dark levels an 8-bit file lacks. An 8-bit file has the same 256 levels at any
+size, and a dim fade uses the same few of them however many texels it covers, so an 8-bit PNG at 4096 × 4096 still has
+far fewer dark levels than an EXR at 2048 × 2048, and it bands as soon as the *emission* is brightened. It also costs
+more if you raise **Max Size** from its default of 2048 to keep it at full size: 10.7 MB as DXT1, or 21.3 MB at **High
+Quality** (BC7), against 5.3 MB for the EXR as BC6H, by our arithmetic.<sup>[[1]](#user-content-sources)</sup>
+
 ## On Quest and Android: what the docs say (untested)
 
 We have no Quest and no Android build support, so this section comes from the documentation only. Android has no BC6H:

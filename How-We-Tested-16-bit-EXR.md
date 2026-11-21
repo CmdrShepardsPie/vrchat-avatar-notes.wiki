@@ -34,7 +34,10 @@ values from 0.00023 to 0.037 in linear light, where 1 is white.
 | f. OpenEXR, **Float (Full)**, ZIP | 386,367 | 0.00016 | 2 |
 
 For files c to f, the largest step is the gradient itself. File b stores 62 % of the region as 0. Both 8-bit files
-match exact rounding, apart from 485 of file a's 1,048,576 texels, which are one level off.
+match exact rounding, apart from 485 of file a's 1,048,576 texels, which are one level off. The 2048 × 2048 copies,
+made for the memory figures, repeat each texel of the 1024 files 2 × 2, so they say nothing new about levels. The
+4096 × 4096 sizes on the main page are our own arithmetic: 4 times Unity's 2048 × 2048 figure in bytes, which is
+2.67 MB for DXT1 and 5.33 MB for BC7.
 
 - **The beginner's way.** A *bake* into a new image at Blender's defaults (8-bit, sRGB, **Alpha** on), saved with
   **Image → Save As...** at its defaults, matched file a in 99.88 % of texels. It had no
@@ -54,8 +57,8 @@ match exact rounding, apart from 485 of file a's 1,048,576 texels, which are one
 ## How Unity read the files back
 
 1. **Import.** For each file and setting, we changed the import settings, reimported, and recorded Unity's format.
-   Fresh imports had **sRGB (Color Texture)** ticked for PNG and EXR alike, with **Format** on **Automatic** and
-   **Compression** on **Normal Quality**. Every format matched Unity's table,<sup>[[4]](#user-content-sources)</sup> and
+   Fresh imports had **sRGB (Color Texture)** ticked for PNG and EXR alike, with **Format** on **Automatic**,
+   **Compression** on **Normal Quality** and **Max Size** at 2048. Every format matched Unity's table,<sup>[[4]](#user-content-sources)</sup> and
    a 16-bit PNG got the same formats as an 8-bit one.
 2. **Read-back.** A small shader read every texel at full size, unfiltered, into a 32-bit float render target, which we
    copied back and flipped, since Unity stores it bottom-up.
