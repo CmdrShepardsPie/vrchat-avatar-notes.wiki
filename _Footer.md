@@ -1,0 +1,1 @@
+**Comments, questions or corrections?** [Start a discussion](https://github.com/CmdrShepardsPie/vrchat-avatar-notes/discussions) or [open an issue](https://github.com/CmdrShepardsPie/vrchat-avatar-notes/issues), and say which page you mean. Both need a free GitHub account.
