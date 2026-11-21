@@ -30,3 +30,12 @@ Each topic has a main article that explains the problem and the fix, with more p
   - [Quad splitting in detail](Quad-Splitting-in-Detail): how Blender, Unity and Substance 3D Painter each split a
     quad, what corner order is, and how to see and change it in Blender.
   - [How we tested it](How-We-Tested-Quad-Splitting): the test meshes, the measurements and what we did not test.
+
+## Why you should, or shouldn't
+
+Articles on one choice each: when it's worth doing, when it isn't, and what it costs.
+
+- [Why use 16-bit EXR for smooth gradients](Why-Use-16-bit-EXR-for-Smooth-Gradients): when to save a *baked* emission
+  map, or other smooth, dark data, as a 16-bit EXR instead of an 8-bit PNG, and what each choice costs in VRChat.
+  - [How we tested it](How-We-Tested-16-bit-EXR): the test *bake*, the files, how Unity read them back, and what we
+    did not test.

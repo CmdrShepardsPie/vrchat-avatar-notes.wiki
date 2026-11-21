@@ -16,3 +16,7 @@
 - [The short version](Quads-Triangles-and-Textures)
 - [In detail](Quad-Splitting-in-Detail)
 - [How we tested it](How-We-Tested-Quad-Splitting)
+
+**Why you should, or shouldn't**
+- [16-bit EXR for smooth gradients](Why-Use-16-bit-EXR-for-Smooth-Gradients)
+- [How we tested it](How-We-Tested-16-bit-EXR)
