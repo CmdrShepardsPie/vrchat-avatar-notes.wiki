@@ -3,12 +3,12 @@ light it from the side: if the moved area is lit like the surface it came from, 
 
 For a quick answer without looking: select your avatar's FBX in Unity and open the **Model** tab of its import
 settings. If **Legacy Blend Shape Normals** is ticked and **Normals** is **Import**, no shape on that model changed
-the lighting in our tests.<sup>[[1]](#sources)</sup>
+the lighting in our tests.<sup>[[1]](#user-content-sources)</sup>
 
 ## By eye
 
 1. In Unity, select the avatar's body and open its **Skinned Mesh Renderer**.
-2. Under **BlendShapes**, set the shape you care about to **100**.<sup>[[2]](#sources)</sup>
+2. Under **BlendShapes**, set the shape you care about to **100**.<sup>[[2]](#user-content-sources)</sup>
 3. Look at it in the Scene view with a light from the side, and compare with Blender's viewport with the same shape on.
    A shape that is too flat, or has highlights where the old surface had them, is affected.
 
@@ -17,12 +17,12 @@ dome; in Unity with Legacy on, no dome shows at all; in Unity with Import and a 
 shows.](images/bulge-animation.gif)
 
 *Left: Blender, the correct look. Middle: Unity with Legacy on, the shape moves but its lighting doesn't. Right: Unity
-with Import.<sup>[[1]](#sources)</sup>*
+with Import.<sup>[[1]](#user-content-sources)</sup>*
 
 ## Exactly
 
 This editor script lists, for each shape, how many of its moving vertices get no normal change in
-Unity.<sup>[[3]](#sources)</sup> Save it as `BlendShapeNormalsCheck.cs` in a folder named `Editor`, select the avatar's
+Unity.<sup>[[3]](#user-content-sources)</sup> Save it as `BlendShapeNormalsCheck.cs` in a folder named `Editor`, select the avatar's
 body (the object with the Skinned Mesh Renderer) and choose **Tools → Check Blend Shape Normals**. The list appears in
 the Console.
 
@@ -61,7 +61,7 @@ public static class BlendShapeNormalsCheck
 }
 ```
 
-What to expect, from our tests:<sup>[[4]](#sources)</sup>
+What to expect, from our tests:<sup>[[4]](#user-content-sources)</sup>
 
 - **Legacy on:** nearly every shape gets no normal changes at all (222 of 224 on the avatar base we tested).
 - **Legacy off, Import, a file from Blender 5.1 or later:** on the avatar base, 1 shape with none and 26 missing
@@ -77,7 +77,7 @@ What to expect, from our tests:<sup>[[4]](#sources)</sup>
 
 If you re-export the FBX or change its import settings, check once that the rig, the Humanoid avatar and your
 shapes' order are as before. Some settings point to a shape by its place in the list: the shape weights saved in your
-Unity scene<sup>[[5]](#sources)</sup> and the VRChat avatar descriptor's eyelid shapes,<sup>[[6]](#sources)</sup> so a
+Unity scene<sup>[[5]](#user-content-sources)</sup> and the VRChat avatar descriptor's eyelid shapes,<sup>[[6]](#user-content-sources)</sup> so a
 changed order moves them to the wrong shapes.
 
 ## Sources

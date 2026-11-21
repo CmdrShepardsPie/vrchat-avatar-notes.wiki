@@ -2,7 +2,7 @@
 versions of its FBX file, turned one body shape fully on, and compared Unity's normals with Blender's, point by
 point.** We then repeated the comparison on a simple test mesh made for these pages, and rendered it in both programs
 for the pictures. Everything was measured in Unity 2022.3.22f1, the version VRChat avatars are built
-in,<sup>[[1]](#sources)</sup> with Normals set to Import and Tangents to Calculate Mikktspace.
+in,<sup>[[1]](#user-content-sources)</sup> with Normals set to Import and Tangents to Calculate Mikktspace.
 
 ![Blender's render of the test mesh: the shape at 0, the bulge at 100, and the bulge at 100 with a bumpy normal map.
 A soft patch at lower left has hand-edited normals.](images/blender-reference.png)
@@ -40,7 +40,7 @@ vertices the bulge moves:
 ## The details, briefly
 
 - **What we compared.** Unity: an editor script turned the shape on, baked the skinned mesh (`BakeMesh`) and saved its
-  normals and tangents.<sup>[[2]](#sources)</sup> Blender: the normals Blender 5.3 itself shows for the same shape.
+  normals and tangents.<sup>[[2]](#user-content-sources)</sup> Blender: the normals Blender 5.3 itself shows for the same shape.
   We matched the two at each face corner (55,070 on the avatar body) or vertex (the test mesh) and measured the angle
   between them. Moves under a micrometre were treated as none.
 - **Small moves.** On the test mesh (made in Blender at scale 1) we exported the same model three ways and counted,
@@ -52,22 +52,22 @@ vertices the bulge moves:
 - **The edge of a shape.** With Import, Unity changes normals only on the vertices a shape moves. Blender also bends
   the normals of the unmoved vertices right next to them: up to 7° on the avatar body, 6° on the test mesh.
 - **The bake.** The avatar's baked row used a script that does what Blender's **Apply to Basis**
-  does,<sup>[[3]](#sources)</sup> and kept the shape as an empty slot. We also ran Apply to Basis itself on this body
+  does,<sup>[[3]](#user-content-sources)</sup> and kept the shape as an empty slot. We also ran Apply to Basis itself on this body
   in Blender 5.3: the normals afterwards matched Blender's normals of the shaped body exactly, and the other shape we
   checked kept its move exactly (the manual says the remaining shapes are recalculated relative to the new
-  basis<sup>[[8]](#sources)</sup>). In our tests Apply to Basis used each selected shape's current **Value**: at 0 it
+  basis<sup>[[8]](#user-content-sources)</sup>). In our tests Apply to Basis used each selected shape's current **Value**: at 0 it
   just deleted the shape, at 0.5 it applied half.
 - **Unity's defaults.** A freshly imported FBX in Unity 2022.3 gets Normals: Import, Blend Shape Normals: Calculate,
   Legacy Blend Shape Normals: off. The VRChat SDK refuses to upload that combination, and its Auto Fix turns Legacy
-  on.<sup>[[4]](#sources)</sup> The poster of a 2024 VRChat feedback request asks for the fix to use None
-  instead.<sup>[[5]](#sources)</sup>
+  on.<sup>[[4]](#user-content-sources)</sup> The poster of a 2024 VRChat feedback request asks for the fix to use None
+  instead.<sup>[[5]](#user-content-sources)</sup>
 - **Blender's side.** We read Blender's FBX exporter code: 3.3.1, 4.5 and 5.0 write all-zero shape normals; 5.1 is the
-  first to write real ones.<sup>[[6]](#sources)</sup> Our exports used 5.3.
+  first to write real ones.<sup>[[6]](#user-content-sources)</sup> Our exports used 5.3.
 - **The pictures** are Unity 2022.3 renders (built-in render pipeline, Standard shader) and Blender 5.3 Cycles renders
   with the same camera, light and material, and no shadows, so only the normals change the shading. Each Unity render
   was checked against Unity's own blended mesh.
 - **What we did not test.** Unity 6 (VRChat's Unity 6 SDK entered open beta on 19 November
-  2026<sup>[[7]](#sources)</sup>); Normals: Calculate; exporting from Blender versions other than 5.3; other avatar
+  2026<sup>[[7]](#user-content-sources)</sup>); Normals: Calculate; exporting from Blender versions other than 5.3; other avatar
   bases; how it looks inside the VRChat client. The test mesh shows the effect; the avatar body is the main
   measurement.
 
