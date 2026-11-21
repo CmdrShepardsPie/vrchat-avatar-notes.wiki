@@ -1,123 +1,197 @@
-**Two things decide whether a blend shape changes the lighting in Unity: what the FBX file carries, and two import
-settings.** Blender 5.1 and later write each shape's real normals into the FBX.<sup>[[3]](#user-content-sources)</sup> Unity uses
-them only when **Legacy Blend Shape Normals** is off and **Blend Shape Normals** is
-**Import**.<sup>[[1]](#user-content-sources)[[2]](#user-content-sources)</sup>
+**Technical page.** For the fix, see [the short version](Blend-Shapes-and-Lighting).
 
-## What Blender exports
+**Two things decide whether a [*blend shape*](Glossary#user-content-shape) changes the lighting in Unity: what Blender
+saves in the [FBX](Glossary#user-content-fbx) file, and two of Unity's [import
+settings](https://docs.unity3d.com/2022.3/Documentation/Manual/FBXImporter-Model.html).** Blender 5.1 and newer save
+each *shape*'s real [*normals*](Glossary#user-content-normal) (the direction each bit of the surface faces) in the
+file.<sup>[[1]](#user-content-sources)</sup> Unity only uses them when **Legacy Blend Shape Normals** is off and
+**Blend Shape Normals** is set to **Import**.<sup>[[2]](#user-content-sources)[[3]](#user-content-sources)</sup>
 
-Inside Blender, shape keys hold vertex positions only. Blender works out the lighting from the moved mesh as you go,
-so a shape always looks right in Blender's viewport.<sup>[[1]](#user-content-sources)</sup>
+## What Blender saves in the FBX file
 
-When you export an FBX, Blender also writes a "normals" array for each shape:<sup>[[3]](#user-content-sources)</sup>
+Inside Blender, *shape keys* (Blender's name for *blend shapes*) store only the positions of the
+[vertices](Glossary#user-content-vertex), the points of the [mesh](Glossary#user-content-mesh). Blender works out the
+lighting from the moved mesh as you go. So a *shape* always looks right in Blender's viewport (its 3D
+view).<sup>[[2]](#user-content-sources)</sup>
 
-- **Blender 5.0 and earlier** write it as all zeros: no lighting information for the shapes at all. We read the
-  exporter's code in 3.3.1, 4.5 and 5.0; the avatar file we tested was written by 3.3.1.
-- **Blender 5.1 and later** write the real normals, for every vertex whose position or normal the shape changes.
-  Where a shape's normals would all be zero, the exporter nudges one value off zero, because, as its code comment says,
-  "some Unity versions (2020-2023)" otherwise recalculate them.
+When you export an FBX, Blender also writes a "normals" array for each *shape*:<sup>[[1]](#user-content-sources)</sup>
 
-## What Unity does with it
+- **Blender 5.0 and earlier** write it as all zeros: no lighting information for the *shapes* at all. We read the
+  exporter's code in 3.3.1, 4.5 and 5.0. The avatar file we tested was written by 3.3.1.
+- **Blender 5.1 and later** write the real *normals*, for every vertex whose position or *normal* the *shape* changes.
+  If all of a *shape*'s *normals* would be zero, the exporter nudges one value off zero. It does this because, as its
+  code comment says, "some Unity versions (2020-2023)" otherwise recalculate them.
 
-Measured in Unity 2022.3, the version VRChat avatars are built in,<sup>[[4]](#user-content-sources)</sup> with Normals set to
-Import and Tangents to Calculate Mikktspace:<sup>[[1]](#user-content-sources)</sup>
+## Still on an older Blender?
 
-| Legacy Blend Shape Normals | Blend Shape Normals | When a shape is on |
+Some avatar creators stay on an older Blender, and there are good reasons. An add-on they rely on may only work there.
+The original [Cats plugin](https://github.com/absolute-quantum/cats-blender-plugin)'s last release (2021) was for
+Blender 2.93, its development version reached 3.5, and in late 2023 a helper on its issue tracker still told people to
+use 3.6 or older.<sup>[[4]](#user-content-sources)[[5]](#user-content-sources)[[6]](#user-content-sources)</sup> Maybe
+the tutorial you learned from used an older version, or you just like how it works. We found no figures on how many
+people still do.
+
+For *blend shapes*, though, moving up really helps:
+
+- **Blender 5.1 and newer** are the first to save your *shapes*' real lighting data (*normals*) in the FBX file,
+  instead of zeros.<sup>[[1]](#user-content-sources)[[7]](#user-content-sources)</sup>
+- 5.1 also added **Apply to Basis** and made *shape keys* faster.<sup>[[8]](#user-content-sources)</sup>
+- **Blender 5.2 LTS** is a long-term-support version: it still gets fixes until July
+  2028,<sup>[[9]](#user-content-sources)</sup> and the current
+  [MMD Tools](https://github.com/MMD-Blender/blender_mmd_tools) and
+  [VRM add-on](https://github.com/saturday06/VRM-Addon-for-Blender) support
+  it.<sup>[[10]](#user-content-sources)[[11]](#user-content-sources)</sup> The last release of the Cats plugin's
+  unofficial continuation runs on 5.2 too, though that project has now stopped.<sup>[[12]](#user-content-sources)</sup>
+  We tested our exports from Blender 5.3; the change itself arrived in
+  5.1.<sup>[[1]](#user-content-sources)[[2]](#user-content-sources)</sup>
+
+**Need an old add-on for one step?** You can keep both versions installed: each Blender version keeps its own settings
+and add-ons.<sup>[[13]](#user-content-sources)</sup>
+
+1. Do that step in the old Blender and save the file.
+2. Open the file in the new Blender. Newer versions open files from older ones. If a much older file gives trouble,
+   Blender's manual suggests opening it in a version or two in between first.<sup>[[14]](#user-content-sources)</sup>
+3. Export the FBX from the new Blender.
+
+Go in that order: an older Blender may lose data from a file saved by a newer one, or not open it at
+all.<sup>[[14]](#user-content-sources)</sup>
+
+## What each Unity setting does with it
+
+We measured this in Unity 2022.3, the version VRChat avatars are built in.<sup>[[15]](#user-content-sources)</sup> We
+set **Normals** to **Import** and **Tangents** to **Calculate Mikktspace**.<sup>[[2]](#user-content-sources)</sup> In
+the table, "median" is the middle value and "worst" the largest, of the angles between Unity's *normals* and Blender's.
+
+| **Legacy Blend Shape Normals** | **Blend Shape Normals** | When a *shape* is on |
 | --- | --- | --- |
-| On | (hidden<sup>[[2]](#user-content-sources)</sup>) | No normal changes for any shape, even when the file carries them: vertices move, lighting stays as at rest. |
-| Off | Import, file from Blender 5.0 or earlier (zeros) | Unity works out normals for the moved vertices itself, face by face. On the dense avatar body: median 0.8°, worst 10° from Blender. On the coarser test mesh: visibly faceted, median 4.9°, worst 11°. |
-| Off | Import, file from Blender 5.1 or later | Uses the file's normals, except on vertices that move only a little (see below). On the avatar body: median 0.04°, worst 1°. |
-| Off | Calculate | Recomputes every shape's normals its own way. The shape itself looks right, but hand-edited normals elsewhere are lost while it is on: on the avatar body, normals changed on 5,818 vertices all over, by up to 179°. |
+| On | (hidden<sup>[[3]](#user-content-sources)</sup>) | No *normal* changes for any *shape*, even when the file carries them. The vertices move, but the lighting stays as at rest. |
+| Off | **Import**, file from Blender 5.0 or earlier (zeros) | Unity works out *normals* for the moved vertices itself, one [*face*](Glossary#user-content-face) (flat piece of the mesh) at a time. On the dense avatar body: median 0.8°, worst 10° from Blender. On the coarser test mesh: visibly faceted, median 4.9°, worst 11°. |
+| Off | **Import**, file from Blender 5.1 or later | Uses the file's *normals*, except on vertices that move only a little (see below). On the avatar body: median 0.04°, worst 1°. |
+| Off | **Calculate** | Works out every *shape*'s *normals* again, its own way. The *shape* itself looks right. But hand-edited *normals* elsewhere are lost while it is on: on the avatar body, *normals* changed on 5,818 vertices all over, by up to 179°. |
 
 ![The test mesh with its bulge at 100, in Blender and in Unity with each setting.](images/blend-shape-settings-grey.png)
 
-The Calculate result matches a known Unity bug,
-[UUM-122300](https://issuetracker.unity.com/issues/6221/blend-shape-normals-are-incorrect-for-fbx-files-when-normals-are-set-to-import-and-blend-shape-normals-are-set-to-calculate):
-with Normals on Import, Unity measures each shape's change from the imported normals instead of from normals worked
-out the same way, so the change is wrong wherever the two differ. Unity fixed it in Unity 6.5, behind a new import
-setting so that existing assets keep the old behaviour; the report lists no fix for 2022.3.<sup>[[5]](#user-content-sources)</sup>
+### Why **Calculate** goes wrong
 
-Unity's manual says Legacy Blend Shape Normals computes "normals based on the Smoothing Angle
-value".<sup>[[2]](#user-content-sources)</sup> With Normals set to Import, it applied none at all in our tests, with either kind of
-file.<sup>[[1]](#user-content-sources)</sup>
+The **Calculate** result matches a known Unity bug,
+[UUM-122300](https://issuetracker.unity.com/issues/6221/blend-shape-normals-are-incorrect-for-fbx-files-when-normals-are-set-to-import-and-blend-shape-normals-are-set-to-calculate).
+With **Normals** on **Import**, Unity measures each *shape*'s change from the imported *normals*, not from *normals*
+worked out the same way. So the change is wrong wherever the two differ. Unity fixed it in Unity 6.5, behind a new
+import setting, so that existing assets keep the old behaviour. The report lists no fix for
+2022.3.<sup>[[16]](#user-content-sources)</sup>
 
-## Small moves get no normal change
+### What **Legacy Blend Shape Normals** does in practice
 
-With Import, Unity skips the normal change on any vertex that moves less than about 0.003 in the mesh's own
-coordinates in the FBX file.<sup>[[1]](#user-content-sources)</sup> Blender's FBX export writes the mesh's own coordinates, so what
-that means in real size depends on how the model sits in Blender:
+Unity's manual says **Legacy Blend Shape Normals** computes "normals based on the Smoothing Angle
+value".<sup>[[3]](#user-content-sources)</sup> With **Normals** set to **Import**, it applied none at all in our tests,
+with either kind of file.<sup>[[2]](#user-content-sources)</sup>
+
+## Vertices that move only a little get no *normal* change
+
+With **Import**, Unity skips the *normal* change on any vertex that moves less than about 0.003. That is in the mesh's
+own coordinates in the FBX file.<sup>[[2]](#user-content-sources)</sup> Blender's [FBX
+export](https://docs.blender.org/manual/en/5.1/addons/import_export/scene_fbx.html) writes the mesh's own coordinates.
+So what that means in real size depends on how the model sits in Blender:
 
 - **A model made in Blender at scale 1** has its coordinates in metres, so moves under about **3 mm** lose their
-  normal change. On our test mesh, 29 of the 222 vertices the bulge moves kept their old normals (22 of them move more
-  than 0.1 mm), up to 11° off, and the bulge's edge looks jagged in the close-up below. Exporting with **Apply
-  Scalings: FBX Units Scale** gave nearly the same result.<sup>[[1]](#user-content-sources)</sup>
+  *normal* change. On our test mesh, 29 of the 222 vertices the bulge moves kept their old *normals*, up to 11° off. Of
+  these, 22 move more than 0.1 mm. The bulge's edge looks jagged in the close-up below. Exporting with
+  **Apply Scalings: FBX Units Scale** gave nearly the same result.<sup>[[2]](#user-content-sources)</sup>
 - **A model imported into Blender from a centimetre FBX**, as many avatar bases are, keeps its coordinates in
-  centimetres (Blender puts a 0.01 scale on its armature instead), so by the same rule the limit should be about
-  **0.03 mm**. On the avatar base we tested, every vertex the chest shape moves by more than 0.1 mm kept its normal
-  change.<sup>[[1]](#user-content-sources)</sup>
-- Blender's **Apply Transform** export option also writes centimetres: on the test mesh, no vertex moving more than
+  centimetres. (Blender puts a 0.01 scale on its armature, the skeleton, instead.) So by the same rule the limit should
+  be about **0.03 mm**. On the avatar base we tested, every vertex the chest *shape* moves by more than 0.1 mm kept its
+  *normal* change.<sup>[[2]](#user-content-sources)</sup>
+- Blender's **Apply Transform** export option also writes centimetres. On the test mesh, no vertex moving more than
   0.1 mm lost its change. But Blender's own tooltip marks the option experimental and "known to be broken with
-  armatures/animations", so we don't suggest it for avatars.<sup>[[6]](#user-content-sources)</sup>
+  armatures/animations", so we don't suggest it for avatars.<sup>[[17]](#user-content-sources)</sup>
 
-The vertices just outside a shape, which don't move at all, also keep their old normals in Unity. Blender bends them
-slightly, so a thin ring at a shape's edge differs: up to 7° on the avatar body, 6° on the test
-mesh.<sup>[[1]](#user-content-sources)</sup>
+The vertices just outside a *shape*, which don't move at all, also keep their old *normals* in Unity. Blender bends them
+slightly. So a thin ring at a *shape*'s edge differs: up to 7° on the avatar body, 6° on the test
+mesh.<sup>[[2]](#user-content-sources)</sup>
 
 ![Close-up of the bulge: Blender smooth; Unity with the old FBX faceted; Unity with the new FBX smooth except along
 part of the edge.](images/import-close-up.png)
 
-The [checking script](Checking-Your-Avatar) shows how many moving vertices of each shape get no normal change.
+The [checking script](Checking-Your-Avatar) shows how many moving vertices of each *shape* get no *normal* change.
 
 ## Why avatars often have Legacy on
 
-Unity 2022.3 gives a newly imported FBX **Normals: Import**, **Blend Shape Normals: Calculate** and **Legacy Blend
-Shape Normals: off**.<sup>[[1]](#user-content-sources)</sup> The VRChat SDK refuses to upload a mesh set up like that, with an error
-about "skinned meshes that were imported with Blendshape Normals set to 'Calculate'". Its **Auto Fix** button turns
-Legacy on, which clears the error and switches the shapes' normals off. Setting **Blend Shape Normals** to **Import**
-instead clears the error too.<sup>[[7]](#user-content-sources)</sup> A creator asked VRChat in 2024 to change that Auto
-Fix.<sup>[[8]](#user-content-sources)</sup>
+Unity 2022.3 gives a newly imported FBX **Normals: Import**, **Blend Shape Normals: Calculate** and
+**Legacy Blend Shape Normals: off**.<sup>[[2]](#user-content-sources)</sup> The
+[VRChat SDK](https://creators.vrchat.com/sdk/) refuses to upload a mesh set up like that. Its error is about "skinned
+meshes that were imported with Blendshape Normals set to 'Calculate'". Its **Auto Fix** button turns Legacy on, which
+clears the error and switches the *shapes*' *normals* off. Setting **Blend Shape Normals** to **Import** instead clears
+the error too.<sup>[[18]](#user-content-sources)</sup> A creator asked VRChat in 2024 to change that
+**Auto Fix**.<sup>[[19]](#user-content-sources)</sup>
 
-## Tangents and normal maps
+## Why *normal maps* are affected too
 
-Unity calculates tangents from the normals (with MikkTSpace), and a normal map is read in the frame they
-make.<sup>[[2]](#user-content-sources)[[9]](#user-content-sources)</sup>
-If a shape moves the surface but its normals don't change, the tangents don't either, and a normal map on that area is
-read in the wrong direction. Fixing the normals (bake, or Import with a file from Blender 5.1 or later) fixes the
-tangents too.<sup>[[1]](#user-content-sources)</sup>
+Unity calculates [*tangents*](Glossary#user-content-tangent) (directions along the surface) from the *normals*, with
+[MikkTSpace](Glossary#user-content-mikktspace). A [*normal map*](Glossary#user-content-normal-map) (an image that adds
+small surface detail) is read in the [*frame*](Glossary#user-content-frame) they
+make.<sup>[[3]](#user-content-sources)[[20]](#user-content-sources)</sup> If a *shape* moves the surface but its
+*normals* don't change, the *tangents* don't either. Then a *normal map* on that area is read in the wrong direction.
+Fixing the *normals* fixes the *tangents* too: [*bake*](Glossary#user-content-bake) the *shape* in, or use **Import**
+with a file from Blender 5.1 or later.<sup>[[2]](#user-content-sources)</sup>
 
 ![The six cases with a bumpy normal map.](images/blend-shape-settings-normal-map.png)
 
-## The cost of Import
+## What switching to **Import** costs
 
-With Legacy off, Unity keeps more data. On the avatar body we tested (18,761 vertices with Legacy on, from either
-file), Import added 13 % more vertices with the Blender 3.3.1 file and 6 % with our Blender 5.3 export of it; Calculate
-added 21 %.<sup>[[1]](#user-content-sources)</sup> Every shape that moves vertices now changes the lighting too, including visemes
-and expressions. That is usually more correct, but it differs from what the avatar looked like before.
+With Legacy off, Unity keeps more data. The avatar body we tested has 18,761 vertices with Legacy on, from either file.
+**Import** added 13 % more vertices with the Blender 3.3.1 file, and 6 % with our Blender 5.3 export of it.
+**Calculate** added 21 %.<sup>[[2]](#user-content-sources)</sup> Every *shape* that moves vertices now changes the
+lighting too, including [visemes](https://creators.vrchat.com/avatars/creating-your-first-avatar/) (mouth *shapes*) and
+expressions. That is usually more correct, but it differs from what the avatar looked like before.
 
 ## Sources
 
-1. Our tests: [How we tested it](How-We-Tested-Blend-Shapes).
-2. Unity: [Manual, Model tab (2022.3)](https://docs.unity3d.com/2022.3/Documentation/Manual/FBXImporter-Model.html),
-   the Normals, Blend Shape Normals, Legacy Blend Shape Normals and Tangents settings.
-3. Blender's FBX exporter, `io_scene_fbx/export_fbx_bin.py`: in
+1. Blender's FBX exporter, `io_scene_fbx/export_fbx_bin.py`: in
    [5.0](https://github.com/blender/blender/blob/v5.0.0/scripts/addons_core/io_scene_fbx/export_fbx_bin.py) zeros as
-   shape normals; in
+   *shape* *normals*; in
    [5.1](https://github.com/blender/blender/blob/v5.1.0/scripts/addons_core/io_scene_fbx/export_fbx_bin.py) the real
    ones and the Unity workaround (around line 811); also
-   [3.3.1](https://github.com/blender/blender-addons/blob/v3.3.1/io_scene_fbx/export_fbx_bin.py) (zeros). The change
-   is the commit ["FBX: Export shape key normals"](https://github.com/blender/blender/commit/0bc5373071c2aa283275ed6a49fe79040fd3753d)
-   (November 2025), listed in the
-   [Blender 5.1 release notes, Pipeline & I/O](https://developer.blender.org/docs/release_notes/5.1/pipeline_io/).
-4. VRChat: [Current Unity version](https://creators.vrchat.com/sdk/upgrade/current-unity-version/) (2022.3.22f1).
-5. Unity issue tracker:
+   [3.3.1](https://github.com/blender/blender-addons/blob/v3.3.1/io_scene_fbx/export_fbx_bin.py) (zeros). The change is
+   the commit ["FBX: Export shape key
+   normals"](https://github.com/blender/blender/commit/0bc5373071c2aa283275ed6a49fe79040fd3753d) (November 2025), listed
+   in the [Blender 5.1 release notes, Pipeline &
+   I/O](https://developer.blender.org/docs/release_notes/5.1/pipeline_io/).
+2. Our tests: [How we tested it](How-We-Tested-Blend-Shapes).
+3. Unity: [Manual, Model tab (2022.3)](https://docs.unity3d.com/2022.3/Documentation/Manual/FBXImporter-Model.html), the
+   **Normals**, **Blend Shape Normals**, **Legacy Blend Shape Normals** and **Tangents** settings.
+4. The original Cats plugin, [release 0.19.0](https://github.com/absolute-quantum/cats-blender-plugin/releases/tag/0.19.0)
+   (June 2021, its last): "Fully compatible with Blender 2.93".
+5. The original Cats plugin's development branch: commit ["Bump supported blender version to
+   3.5"](https://github.com/absolute-quantum/cats-blender-plugin/commit/4055e062f7526b19125b901c2cf54dd0b14a5886) (April 2023).
+6. Cats plugin [issue #655](https://github.com/absolute-quantum/cats-blender-plugin/issues/655) (December 2023):
+   "Cats does not support blender 4.0", "downgrade to blender 3.6 or below".
+7. Blender: [5.1 release notes, Pipeline & I/O](https://developer.blender.org/docs/release_notes/5.1/pipeline_io/),
+   "FBX exporter now also exports shapekey normals".
+8. Blender: [5.1 release notes, Animation & Rigging](https://developer.blender.org/docs/release_notes/5.1/animation_rigging/),
+   the new **Apply to Basis** operator and faster *shape key* evaluation.
+9. Blender: [Blender 5.2 LTS](https://www.blender.org/releases/5-2/), "Supported until July 2028"; and
+   [Long-term support](https://www.blender.org/download/lts/), critical fixes "throughout a 2-year time span".
+10. [MMD Tools](https://github.com/MMD-Blender/blender_mmd_tools), README: version compatibility, Blender 4.2-5.2.
+11. [VRM Add-on for Blender](https://github.com/saturday06/VRM-Addon-for-Blender), README and add-on manifest:
+   Blender 4.2 up to 5.3 (its manifest's maximum, 5.4.0, is the first version it doesn't support).
+12. [Cats Blender Plugin (unofficial continuation)](https://github.com/teamneoneko/Cats-Blender-Plugin), README:
+   final release 5.3.1.0 for Blender 5.2 and 5.3; archived in November 2026.
+13. Blender: [Manual, Blender's Directory Layout](https://docs.blender.org/manual/en/5.1/advanced/blender_directory_layout.html):
+   preferences, add-ons and extensions are kept in a folder named for each version (for example `Blender\5.1\`).
+14. Blender: [Manual, Compatibility](https://docs.blender.org/manual/en/5.1/files/blend/compatibility.html): opening
+   older files "is expected to give very good and usable results"; for much older files, intermediary releases can
+   help; opening a newer file can lose data, and older versions may not open it at all.
+15. VRChat: [Current Unity version](https://creators.vrchat.com/sdk/upgrade/current-unity-version/) (2022.3.22f1).
+16. Unity issue tracker:
    [UUM-122300](https://issuetracker.unity.com/issues/6221/blend-shape-normals-are-incorrect-for-fbx-files-when-normals-are-set-to-import-and-blend-shape-normals-are-set-to-calculate),
    fixed in Unity 6.5 (6000.5.0a3).
-6. Blender 5.3's FBX exporter options (`io_scene_fbx/__init__.py`): the **Apply Transform** tooltip.
-7. VRChat SDK 3.10.6 ([release notes](https://creators.vrchat.com/releases/release-3-10-6)): the upload check in
-   `VRCSdkControlPanelAvatarBuilder.cs` and its Auto Fix.
-8. VRChat feedback board:
-   ["Don't use LegacyBlendShapeNormals when AutoFixing"](https://feedback.vrchat.com/sdk-bug-reports/p/dont-use-legacyblendshapenormals-when-autofixing-with-blendshapenormals-warning)
+17. Blender 5.3's FBX exporter options (`io_scene_fbx/__init__.py`): the **Apply Transform** tooltip.
+18. VRChat SDK 3.10.6 ([release notes](https://creators.vrchat.com/releases/release-3-10-6)): the upload check in
+   `VRCSdkControlPanelAvatarBuilder.cs` and its **Auto Fix**.
+19. VRChat feedback board: ["Don't use LegacyBlendShapeNormals when
+   AutoFixing"](https://feedback.vrchat.com/sdk-bug-reports/p/dont-use-legacyblendshapenormals-when-autofixing-with-blendshapenormals-warning)
    (May 2024).
-9. [MikkTSpace](https://github.com/mmikk/MikkTSpace), the tangent-space standard that Unity's Calculate Mikktspace
+20. [MikkTSpace](https://github.com/mmikk/MikkTSpace), the *tangent*-space standard that Unity's **Calculate Mikktspace**
    option (the manual calls it "Calculate Tangent Space") uses, and Unity Scripting API (2022.3):
    [Mesh.tangents](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Mesh-tangents.html), "mostly used in
    bump-mapped Shaders".
@@ -125,11 +199,12 @@ and expressions. That is usually more correct, but it differs from what the avat
 **Further reading**
 
 - Blender: [issue #46019](https://projects.blender.org/blender/blender-addons/issues/46019) (2015, Blender 2.75): FBX
-  shapes carried only the base shape's normals. A developer called it a to-do, since Blender then had no way to read a
-  shape key's normals; the 5.1 change addressed it.
-- Unity Discussions:
-  ["Corrupt normals of shapekeys on Blender FBX export"](https://discussions.unity.com/t/corrupt-normals-of-shapekeys-on-blender-fbx-export-solved/769055)
-  (December 2019), "wobbly" shape-key normals from Blender 2.78 and 2.80.
-- Unity: [Manual, Work with blend shapes (2022.3)](https://docs.unity3d.com/2022.3/Documentation/Manual/BlendShapes.html).
+  *shapes* carried only the base *shape*'s *normals*. A developer called it a to-do, since Blender then had no way to
+  read a *shape key*'s *normals*; the 5.1 change addressed it.
+- Unity Discussions: ["Corrupt normals of shapekeys on Blender FBX
+  export"](https://discussions.unity.com/t/corrupt-normals-of-shapekeys-on-blender-fbx-export-solved/769055) (December
+  2019), "wobbly" *shape-key* *normals* from Blender 2.78 and 2.80.
+- Unity: [Manual, Work with blend shapes
+  (2022.3)](https://docs.unity3d.com/2022.3/Documentation/Manual/BlendShapes.html).
 - Blender: [Manual, Editing Normals](https://docs.blender.org/manual/en/5.1/modeling/meshes/editing/mesh/normals.html),
-  on hand-edited ("custom split") normals.
+  on hand-edited ("custom split") *normals*.

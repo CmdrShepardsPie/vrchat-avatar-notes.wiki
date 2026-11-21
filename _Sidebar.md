@@ -1,4 +1,4 @@
-**[Home](Home)**
+**[Home](Home)** · **[Glossary](Glossary)**
 
 **Blend shapes and lighting**
 - [The short version](Blend-Shapes-and-Lighting)

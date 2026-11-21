@@ -1,30 +1,47 @@
-**You can see in a minute whether your avatar's blend shapes change the lighting.** Turn the shape on in Unity and
-light it from the side: if the moved area is lit like the surface it came from, its normals didn't follow.
+**You can check in about a minute whether your avatar's [*blend shapes*](Glossary#user-content-shape) change its
+lighting.** There are three ways, from quickest to most thorough. If your avatar is affected,
+[*Blend shapes* and lighting](Blend-Shapes-and-Lighting) has the fix.
 
-For a quick answer without looking: select your avatar's FBX in Unity and open the **Model** tab of its import
-settings. If **Legacy Blend Shape Normals** is ticked and **Normals** is **Import**, no shape on that model changed
-the lighting in our tests.<sup>[[1]](#user-content-sources)</sup>
+## Quickest check: look at the import settings
 
-## Check by eye in Unity
+In Unity, click your avatar's [FBX](Glossary#user-content-fbx) file (its model file). In the
+[Inspector](https://docs.unity3d.com/2022.3/Documentation/Manual/UsingTheInspector.html), open the [**Model**
+tab](https://docs.unity3d.com/2022.3/Documentation/Manual/FBXImporter-Model.html) of its import settings. If
+**Legacy Blend Shape Normals** is ticked and **Normals** is **Import**, no *shape* on that model changed the lighting in
+our tests.<sup>[[1]](#user-content-sources)</sup>
 
-1. In Unity, select the avatar's body and open its **Skinned Mesh Renderer**.
-2. Under **BlendShapes**, set the shape you care about to **100**.<sup>[[2]](#user-content-sources)</sup>
-3. Look at it in the Scene view with a light from the side, and compare with Blender's viewport with the same shape on.
-   A shape that is too flat, or has highlights where the old surface had them, is affected.
+## Check by looking, in Unity and Blender
+
+This needs no setup. Turn the *shape* on, light it from the side, and compare with Blender. If the moved part is lit
+like the surface it came from, its [*normals*](Glossary#user-content-normal) (the directions that decide the lighting)
+didn't follow.
+
+1. In Unity, select the avatar's body. In the Inspector, find its
+   [**Skinned Mesh Renderer**](https://docs.unity3d.com/2022.3/Documentation/Manual/class-SkinnedMeshRenderer.html).
+2. Under **BlendShapes**, set the *shape* you care about to **100** (fully on).<sup>[[2]](#user-content-sources)</sup>
+3. Look at it in the Scene view (Unity's 3D view), with a light from the side.
+4. Compare it with Blender's viewport, with the same *shape* on. A *shape* that is too flat, or has highlights where the
+   old surface had them, is affected.
 
 ![A test cushion with a bulge shape going from 0 to 100 and back, three ways side by side: in Blender the bulge is shaded as a
 dome; in Unity with Legacy on, no dome shows at all; in Unity with Import and a Blender 5.3 file, the dome
 shows.](images/bulge-animation.gif)
 
-*Left: Blender, the correct look. Middle: Unity with Legacy on, the shape moves but its lighting doesn't. Right: Unity
-with Import.<sup>[[1]](#user-content-sources)</sup>*
+Left: Blender, the correct look. Middle: Unity with Legacy on, the *shape* moves but its lighting doesn't. Right: Unity
+with **Import**.<sup>[[1]](#user-content-sources)</sup>
 
-## Check every shape with an editor script
+## Check every *shape* at once with a script
 
-This editor script lists, for each shape, how many of its moving vertices get no normal change in
-Unity.<sup>[[3]](#user-content-sources)</sup> Save it as `BlendShapeNormalsCheck.cs` in a folder named `Editor`, select the avatar's
-body (the object with the Skinned Mesh Renderer) and choose **Tools → Check Blend Shape Normals**. The list appears in
-the Console.
+This is for people comfortable adding a script to Unity. The editor script below lists how many moving
+[vertices](Glossary#user-content-vertex) (points of the model's surface) get no *normal* change in Unity, *shape* by
+*shape*.<sup>[[3]](#user-content-sources)</sup>
+
+1. Save the script below as `BlendShapeNormalsCheck.cs` in an [Editor
+   folder](https://docs.unity3d.com/2022.3/Documentation/Manual/SpecialFolders.html): a folder named `Editor`, anywhere
+   inside your project's **Assets** folder.
+2. Select the avatar's body: the object with the **Skinned Mesh Renderer**.
+3. In Unity's menu bar, choose **Tools → Check Blend Shape Normals**.
+4. Read the list in the [Console](https://docs.unity3d.com/2022.3/Documentation/Manual/Console.html) window.
 
 ```csharp
 // In an Editor folder. Lists the blend shapes of the selected object's mesh whose moving vertices get no normal change.
@@ -61,37 +78,43 @@ public static class BlendShapeNormalsCheck
 }
 ```
 
+### What the script's results mean
+
 What to expect, from our tests:<sup>[[4]](#user-content-sources)</sup>
 
-- **Legacy on:** nearly every shape gets no normal changes at all (222 of 224 on the avatar base we tested).
-- **Legacy off, Import, a file from Blender 5.1 or later:** on the avatar base, 1 shape with none and 26 missing
-  some: 14 of them 1 to 3 vertices, the most 467 of 3,065. The missing vertices there are parts that move without
-  turning, which have no normal change to keep. On a model made in Blender at scale 1, small moves are also skipped:
-  our test bulge missed 22 of 215 moving vertices, the ones moving under about 3 mm.
-- So a shape that only moves a part without bending or turning it rightly changes no normals: check what a listed
-  shape does before worrying about it.
-- An empty list only means every moving vertex gets some normal change: with Blend Shape Normals on **Calculate**,
+- **Legacy on:** nearly every *shape* gets no *normal* changes at all (222 of 224 on the avatar base we tested).
+- **Legacy off, Import, a file from Blender 5.1 or later:** on the avatar base, 1 *shape* got none and 26 missed some.
+  Of those 26, 14 missed only 1 to 3 vertices; the most was 467 of 3,065. The missing vertices there are parts that move
+  without turning, which have no *normal* change to keep. On a model made in Blender at scale 1, small moves are also
+  skipped. Our test bulge missed 22 of 215 moving vertices, the ones moving under about 3 mm.
+- So a *shape* that only moves a part, without bending or turning it, rightly changes no *normals*. Check what a listed
+  *shape* does before worrying about it.
+- An empty list only means every moving vertex gets some *normal* change. With **Blend Shape Normals** on **Calculate**,
   they can still be wrong.
 
-## After re-exporting or changing import settings
+## After you re-export: check the rig and the *shape* order
 
-If you re-export the FBX or change its import settings, check once that the rig, the Humanoid avatar and your
-shapes' order are as before. Some settings point to a shape by its place in the list: the shape weights saved in your
-Unity scene<sup>[[5]](#user-content-sources)</sup> and the VRChat avatar descriptor's eyelid shapes,<sup>[[6]](#user-content-sources)</sup> so a
-changed order moves them to the wrong shapes.
+If you re-export the FBX or change its import settings, check once that three things are as before: the rig (the
+skeleton), the [Humanoid avatar](https://docs.unity3d.com/2022.3/Documentation/Manual/ConfiguringtheAvatar.html), and
+the order of your *shapes*. The order matters because some settings point to a *shape* by its place in the list. One is
+the *shape* [*weights*](Glossary#user-content-weight) (how far each *shape* is turned on) saved in your Unity
+scene.<sup>[[5]](#user-content-sources)</sup> Another is the eyelid *shapes* in the VRChat
+[avatar descriptor](https://creators.vrchat.com/avatars/creating-your-first-avatar/).<sup>[[6]](#user-content-sources)</sup>
+So a changed order moves them to the wrong *shapes*.
 
 ## Sources
 
 1. Our tests: [How we tested it](How-We-Tested-Blend-Shapes).
-2. Unity: [Manual, Work with blend shapes (2022.3)](https://docs.unity3d.com/2022.3/Documentation/Manual/BlendShapes.html),
-   blend shape weights from 0 to 100.
+2. Unity: [Manual, Work with blend shapes
+   (2022.3)](https://docs.unity3d.com/2022.3/Documentation/Manual/BlendShapes.html), *blend shape* *weights* from 0
+   to 100.
 3. Unity Scripting API (2022.3):
    [Mesh.GetBlendShapeFrameVertices](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Mesh.GetBlendShapeFrameVertices.html),
-   which gives each shape's vertex, normal and tangent changes.
+   which gives each *shape*'s vertex, *normal* and *tangent* changes.
 4. The script's results on our test files, run in Unity 2022.3.22f1: [How we tested it](How-We-Tested-Blend-Shapes).
 5. Unity Scripting API (2022.3):
    [SkinnedMeshRenderer.SetBlendShapeWeight](https://docs.unity3d.com/2022.3/Documentation/ScriptReference/SkinnedMeshRenderer.SetBlendShapeWeight.html),
-   which takes the shape's index; Unity's scene and prefab files save weight overrides by position too
+   which takes the *shape*'s index; Unity's scene and prefab files save *weight* overrides by position too
    (`m_BlendShapeWeights.Array.data[29]`, from our own project files).
-6. VRChat SDK 3.10.6: the avatar descriptor's eye-look editor (`VRCAvatarDescriptorEditor3EyeLook.cs`) stores the
-   eyelid shapes as index numbers.
+6. VRChat SDK 3.10.6: the avatar descriptor's eye-look editor (`VRCAvatarDescriptorEditor3EyeLook.cs`) stores the eyelid
+   *shapes* as index numbers.
