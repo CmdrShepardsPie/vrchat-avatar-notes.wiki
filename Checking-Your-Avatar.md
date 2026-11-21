@@ -5,7 +5,7 @@ For a quick answer without looking: select your avatar's FBX in Unity and open t
 settings. If **Legacy Blend Shape Normals** is ticked and **Normals** is **Import**, no shape on that model changed
 the lighting in our tests.<sup>[[1]](#user-content-sources)</sup>
 
-## By eye
+## Check by eye in Unity
 
 1. In Unity, select the avatar's body and open its **Skinned Mesh Renderer**.
 2. Under **BlendShapes**, set the shape you care about to **100**.<sup>[[2]](#user-content-sources)</sup>
@@ -19,7 +19,7 @@ shows.](images/bulge-animation.gif)
 *Left: Blender, the correct look. Middle: Unity with Legacy on, the shape moves but its lighting doesn't. Right: Unity
 with Import.<sup>[[1]](#user-content-sources)</sup>*
 
-## Exactly
+## Check every shape with an editor script
 
 This editor script lists, for each shape, how many of its moving vertices get no normal change in
 Unity.<sup>[[3]](#user-content-sources)</sup> Save it as `BlendShapeNormalsCheck.cs` in a folder named `Editor`, select the avatar's
@@ -73,7 +73,7 @@ What to expect, from our tests:<sup>[[4]](#user-content-sources)</sup>
 - An empty list only means every moving vertex gets some normal change: with Blend Shape Normals on **Calculate**,
   they can still be wrong.
 
-## After you change anything
+## After re-exporting or changing import settings
 
 If you re-export the FBX or change its import settings, check once that the rig, the Humanoid avatar and your
 shapes' order are as before. Some settings point to a shape by its place in the list: the shape weights saved in your

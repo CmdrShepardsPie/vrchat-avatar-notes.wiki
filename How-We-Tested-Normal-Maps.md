@@ -7,7 +7,7 @@ these pages are ours unless a source says otherwise.
 the same mesh and map, and Unity with the mesh exported as triangles, where faint creases
 show.](images/blender-and-unity.png)
 
-## A little more
+## Test meshes, bakes and exports
 
 **The test meshes** are Blender primitives with Blender's own UVs, smooth shaded, with no custom normals and no
 mirrored UVs:
@@ -39,7 +39,7 @@ texel: the normal the Standard shader lights that point with.<sup>[[2]](#user-co
 the bake was made to show and give the share of the surface (texels) more than 1° and 5° off. A one-texel border at
 the edges of the UV islands is left out: about 2.9 million texels are compared on each monkey.
 
-## The details, briefly
+## How we checked it, and what we didn't test
 
 - **Checks that the measurement is right:**
   - Reading each 8-bit map back with Blender's own tangents and triangles, the way the baker wrote it, gives back what

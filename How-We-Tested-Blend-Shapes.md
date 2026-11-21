@@ -7,7 +7,7 @@ in,<sup>[[1]](#user-content-sources)</sup> with Normals set to Import and Tangen
 ![Blender's render of the test mesh: the shape at 0, the bulge at 100, and the bulge at 100 with a bumpy normal map.
 A soft patch at lower left has hand-edited normals.](images/blender-reference.png)
 
-## A little more
+## What we measured
 
 **The avatar body** has 18,761 vertices in Unity and 224 blend shapes. The shape we measured in detail moves part of
 the chest by up to 33 mm, enough to turn the surface there by up to 66°. The FBX that ships with the base was written
@@ -37,7 +37,7 @@ vertices the bulge moves:
 | Legacy off, Calculate | 0.1° / 0.5° / 0.7°: right | The hand-edited patch loses its shape (14° / 22° / 26°) |
 | Baked, no blend shapes | 0° | Right |
 
-## The details, briefly
+## How we measured, and what we didn't test
 
 - **What we compared.** Unity: an editor script turned the shape on, baked the skinned mesh (`BakeMesh`) and saved its
   normals and tangents.<sup>[[2]](#user-content-sources)</sup> Blender: the normals Blender 5.3 itself shows for the same shape.

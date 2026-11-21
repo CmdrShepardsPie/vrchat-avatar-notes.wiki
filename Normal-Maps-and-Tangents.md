@@ -13,7 +13,7 @@ and cheeks.](images/six-ways-lit.png)
 Don't triangulate in only one of them. In Unity, leave the model's import settings at **Normals: Import** and
 **Tangents: Calculate Mikktspace**, its defaults.<sup>[[1]](#user-content-sources)</sup>
 
-## A little more
+## Why the triangles matter
 
 Blender's baker and Unity both work out tangents with the same method, MikkTSpace, so on the same mesh they agree at the
 vertices: within 0.03° on our quad test meshes.<sup>[[1]](#user-content-sources)[[3]](#user-content-sources)[[4]](#user-content-sources)</sup> Triangulating
@@ -34,7 +34,7 @@ plus the low-poly mesh with no normal map, to show how much the map has to corre
 mismatches are blue all over, the two-triangulations case in patches, and the matched cases are mostly
 light.](images/six-ways-heat.png)
 
-## The details, briefly
+## Avatars, shape keys and Unity's settings
 
 - **Avatars are denser than the test monkey.** On a real avatar body we measured in an earlier project, triangulating
   moved the tangents at 3 to 11 % of its face corners by more than 1°, against two thirds on the monkey, so the effect

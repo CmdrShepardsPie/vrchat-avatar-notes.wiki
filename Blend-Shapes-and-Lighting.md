@@ -16,7 +16,7 @@ in Blender. If it moves (visemes, blinks, expressions), export the FBX from Blen
 settings, turn **Legacy Blend Shape Normals** off and set **Blend Shape Normals** to
 **Import**.<sup>[[1]](#user-content-sources)[[2]](#user-content-sources)</sup>
 
-## A little more
+## Why Unity keeps the old lighting
 
 Lighting comes from the mesh's **normals**: the direction each point of the surface faces. A blend shape in an FBX
 file can carry how the normals change, as well as how the vertices move. Whether Unity uses that depends on two
@@ -39,7 +39,7 @@ part of the edge.](images/import-close-up.png)
 ![The same six cases with a bumpy normal map. With Legacy on, the bumps on the bulge are lit as if the surface were
 still flat.](images/blend-shape-settings-normal-map.png)
 
-## The details, briefly
+## Which fix for which shape
 
 - **Always-on shape → bake it.** In Blender 5.1 or later, set the shape's **Value** to **1**, make sure it is the only
   shape selected, and use **Shape Key Specials (˅) → Apply to Basis**. The base takes the shape, and your other shapes

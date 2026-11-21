@@ -2,7 +2,7 @@
 object, the same UVs and the same triangles: either quads in both, or one triangulation used for
 both.<sup>[[1]](#user-content-sources)</sup>
 
-## In Blender
+## Baking in Blender
 
 **Keeping quads** (simplest, and your mesh stays easy to edit):
 
@@ -27,7 +27,7 @@ both.<sup>[[1]](#user-content-sources)</sup>
   than 5° off, against 4 % with one triangulation for both.<sup>[[1]](#user-content-sources)</sup>
 - **Changing the mesh or its UVs after baking.** The map was made for the old frames: re-bake.
 
-## In Unity
+## Import settings in Unity
 
 Select the FBX and open the **Model** tab of its import settings:<sup>[[5]](#user-content-sources)</sup>
 
@@ -41,7 +41,7 @@ which is what Unity expects.<sup>[[2]](#user-content-sources)[[6]](#user-content
 to DirectX would write it, our test monkey's map came out more than 5° off on 68 % of the surface (computed with
 Blender's own frames).<sup>[[1]](#user-content-sources)</sup>
 
-## Checking
+## Checking the result
 
 Light the model from the side in Unity and compare it with Blender. In our tests a mismatch showed as creases and soft
 stripes that change from one triangle to the next, which Blender didn't show.<sup>[[1]](#user-content-sources)</sup>
