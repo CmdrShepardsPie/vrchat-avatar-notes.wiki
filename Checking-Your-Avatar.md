@@ -1,44 +1,52 @@
 **You can check in about a minute whether your avatar's [*blend shapes*](Glossary#user-content-shape) change its
-lighting.** There are three ways, from quickest to most thorough. If your avatar is affected,
+lighting.** When they don't, a *shape* can look flat or shine in the wrong places in Unity, even though it looks fine in
+Blender. There are three ways to check, from the quickest to the most thorough. If your avatar turns out to be affected,
 [*Blend shapes* and lighting](Blend-Shapes-and-Lighting) has the fix.
 
 ## Quickest check: look at the import settings
 
-In Unity, click your avatar's [FBX](Glossary#user-content-fbx) file (its model file). In the
-[Inspector](https://docs.unity3d.com/2022.3/Documentation/Manual/UsingTheInspector.html), open the [**Model**
-tab](https://docs.unity3d.com/2022.3/Documentation/Manual/FBXImporter-Model.html) of its import settings. If
+This check doesn't look at the avatar itself, only at how Unity imports it. In Unity, click your avatar's
+[FBX](Glossary#user-content-fbx) file. In the
+[Inspector](https://docs.unity3d.com/2022.3/Documentation/Manual/UsingTheInspector.html), open the
+[**Model** tab](https://docs.unity3d.com/2022.3/Documentation/Manual/FBXImporter-Model.html) of its import settings. If
 **Legacy Blend Shape Normals** is ticked and **Normals** is **Import**, no *shape* on that model changed the lighting in
-our tests.<sup>[[1]](#user-content-sources)</sup>
+our tests.<sup>[[1]](#user-content-sources)</sup> If the settings are different, the next two checks tell you more.
 
 ## Check by looking, in Unity and Blender
 
-This needs no setup. Turn the *shape* on, light it from the side, and compare with Blender. If the moved part is lit
-like the surface it came from, its [*normals*](Glossary#user-content-normal) (the directions that decide the lighting)
-didn't follow.
+This check needs no setup, and it shows you what the problem looks like. You turn the *shape* on, light it from the
+side, and compare it with Blender, where a *shape* always looks right. If the moved part is still lit like the surface
+it came from, its [*normals*](Glossary#user-content-normal) didn't follow it.
 
 1. In Unity, select the avatar's body. In the Inspector, find its
    [**Skinned Mesh Renderer**](https://docs.unity3d.com/2022.3/Documentation/Manual/class-SkinnedMeshRenderer.html).
-2. Under **BlendShapes**, set the *shape* you care about to **100** (fully on).<sup>[[2]](#user-content-sources)</sup>
+2. Under **BlendShapes**, set the *shape* you care about to **100**, which means fully
+   on.<sup>[[2]](#user-content-sources)</sup>
 3. Look at it in the Scene view (Unity's 3D view), with a light from the side.
 4. Compare it with Blender's viewport, with the same *shape* on. A *shape* that is too flat, or has highlights where the
    old surface had them, is affected.
+
+The animation below shows what to look for. It turns the *shape* on our test [mesh](Glossary#user-content-mesh) from 0
+to 100 and back. The test mesh is a rounded cushion with one *shape* that pushes a bulge out of its surface.
 
 ![A test cushion with a bulge shape going from 0 to 100 and back, three ways side by side: in Blender the bulge is shaded as a
 dome; in Unity with Legacy on, no dome shows at all; in Unity with Import and a Blender 5.3 file, the dome
 shows.](images/bulge-animation.gif)
 
-Left: Blender, the correct look. Middle: Unity with Legacy on, the *shape* moves but its lighting doesn't. Right: Unity
-with **Import**.<sup>[[1]](#user-content-sources)</sup>
+On the left is Blender, which shows the correct look. In the middle is Unity with Legacy on, where the *shape* moves but
+its lighting doesn't, so no dome shows at all. On the right is Unity with **Import**, where the dome
+shows.<sup>[[1]](#user-content-sources)</sup>
 
 ## Check every *shape* at once with a script
 
-This is for people comfortable adding a script to Unity. The editor script below lists how many moving
-[vertices](Glossary#user-content-vertex) (points of the model's surface) get no *normal* change in Unity, *shape* by
-*shape*.<sup>[[3]](#user-content-sources)</sup>
+Looking works for one *shape* at a time, but an avatar can have many. This check is for people comfortable adding a
+script to Unity. The editor script below goes through the selected mesh and lists, *shape* by *shape*, how many moving
+[vertices](Glossary#user-content-vertex) get no *normal* change in Unity.<sup>[[3]](#user-content-sources)</sup> Those
+vertices keep the lighting they had at rest, which is a problem only where the *shape* bends or turns them.
 
-1. Save the script below as `BlendShapeNormalsCheck.cs` in an [Editor
-   folder](https://docs.unity3d.com/2022.3/Documentation/Manual/SpecialFolders.html): a folder named `Editor`, anywhere
-   inside your project's **Assets** folder.
+1. Save the script below as `BlendShapeNormalsCheck.cs` in an
+   [Editor folder](https://docs.unity3d.com/2022.3/Documentation/Manual/SpecialFolders.html): a folder named `Editor`,
+   anywhere inside your project's **Assets** folder.
 2. Select the avatar's body: the object with the **Skinned Mesh Renderer**.
 3. In Unity's menu bar, choose **Tools → Check Blend Shape Normals**.
 4. Read the list in the [Console](https://docs.unity3d.com/2022.3/Documentation/Manual/Console.html) window.
@@ -80,27 +88,32 @@ public static class BlendShapeNormalsCheck
 
 ### What the script's results mean
 
-What to expect, from our tests:<sup>[[4]](#user-content-sources)</sup>
+Read the list with a little care, because not every *shape* it names has a lighting problem. Here's what to expect,
+based on running it on our test files:<sup>[[4]](#user-content-sources)</sup>
 
 - **Legacy on:** nearly every *shape* gets no *normal* changes at all (222 of 224 on the avatar base we tested).
-- **Legacy off, Import, a file from Blender 5.1 or later:** on the avatar base, 1 *shape* got none and 26 missed some.
-  Of those 26, 14 missed only 1 to 3 vertices; the most was 467 of 3,065. The missing vertices there are parts that move
-  without turning, which have no *normal* change to keep. On a model made in Blender at scale 1, small moves are also
-  skipped. Our test bulge missed 22 of 215 moving vertices, the ones moving under about 3 mm.
-- So a *shape* that only moves a part, without bending or turning it, rightly changes no *normals*. Check what a listed
-  *shape* does before worrying about it.
-- An empty list only means every moving vertex gets some *normal* change. With **Blend Shape Normals** on **Calculate**,
-  they can still be wrong.
+- **Legacy off, Import, a file from Blender 5.1 or later:** on the avatar base, 1 *shape* got no *normal* changes and 26
+  missed some. Of those 26, 14 missed only 1 to 3 vertices, and the most any of them missed was 467 of 3,065. The
+  missing vertices there are parts that move without turning, which have no *normal* change to keep. On a model made in
+  Blender at scale 1, small moves are also skipped: our test bulge missed 22 of 215 moving vertices, the ones moving
+  under about 3 mm.
+- So a *shape* that only moves a part, without bending or turning it, rightly changes no *normals*, but the script still
+  lists it. Check what a listed *shape* does before worrying about it.
+- An empty list only means every moving vertex gets some *normal* change. It doesn't prove the lighting is right: with
+  **Blend Shape Normals** on **Calculate**, those changes can still be wrong.
 
 ## After you re-export: check the rig and the *shape* order
 
-If you re-export the FBX or change its import settings, check once that three things are as before: the rig (the
-skeleton), the [Humanoid avatar](https://docs.unity3d.com/2022.3/Documentation/Manual/ConfiguringtheAvatar.html), and
-the order of your *shapes*. The order matters because some settings point to a *shape* by its place in the list. One is
-the *shape* [*weights*](Glossary#user-content-weight) (how far each *shape* is turned on) saved in your Unity
-scene.<sup>[[5]](#user-content-sources)</sup> Another is the eyelid *shapes* in the VRChat
+Whenever you re-export the FBX or change its import settings, as both fixes do, check once afterwards that three things
+are as they were before: the rig (the skeleton), the
+[Humanoid avatar](https://docs.unity3d.com/2022.3/Documentation/Manual/ConfiguringtheAvatar.html), and the order of your
+*shapes*.
+
+The order matters because some settings remember a *shape* not by its name but by its place in the list. One of them is
+the *shape* [*weights*](Glossary#user-content-weight) saved in your Unity scene.<sup>[[5]](#user-content-sources)</sup>
+Another is the choice of eyelid *shapes* in the VRChat
 [avatar descriptor](https://creators.vrchat.com/avatars/creating-your-first-avatar/).<sup>[[6]](#user-content-sources)</sup>
-So a changed order moves them to the wrong *shapes*.
+So if the order changes, those settings end up pointing at the wrong *shapes*.
 
 ## Sources
 

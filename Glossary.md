@@ -2,98 +2,116 @@
 always in *italics*, and the first time a page uses one, it links here. Setting and menu names, like **Blend Shape
 Normals**, stay in bold as Unity and Blender show them.
 
+This page explains those words first, and then the other 3D terms the articles use.
+
 ## Words that also have an everyday meaning
 
 ### *normal*
 
-The direction a point of the surface faces. Lighting is worked out from it. Not "normal" as in "usual". A [mesh](#user-content-mesh) stores
-its *normals* at each [vertex](#user-content-vertex) or [*face corner*](#user-content-face-corner); ones you edit by hand are called custom *normals*.<sup>[[1]](#user-content-sources)</sup>
+A *normal* is the direction a point of the surface faces. Lighting is worked out from it, so a point whose *normal*
+is wrong is lit as if it faced a different way. It doesn't mean "normal" as in "usual". A [mesh](#user-content-mesh)
+stores its *normals* at each [vertex](#user-content-vertex) or [*face corner*](#user-content-face-corner); ones you
+edit by hand are called custom *normals*.<sup>[[1]](#user-content-sources)</sup>
 
 Read more: [Blender manual, Mesh structure](https://docs.blender.org/manual/en/5.1/modeling/meshes/structure.html).
 
 ### *normal map*
 
-An image that adds small detail, like bumps and scratches, without adding to the mesh. Each pixel tilts the [*normal*](#user-content-normal)
-at that point, so the light catches it. Not a map of places.<sup>[[2]](#user-content-sources)</sup>
+A *normal map* is an image that adds small detail, like bumps and scratches, without adding to the mesh. Each pixel
+tilts the [*normal*](#user-content-normal) at that point, so the light catches the detail. It isn't a map of
+places.<sup>[[2]](#user-content-sources)</sup>
 
-Read more: [Unity manual, Normal map](https://docs.unity3d.com/2022.3/Documentation/Manual/StandardShaderMaterialParameterNormalMap.html).
+Read more:
+[Unity manual, Normal map](https://docs.unity3d.com/2022.3/Documentation/Manual/StandardShaderMaterialParameterNormalMap.html).
 
 ### *tangent*
 
-A direction along the surface (sideways, not outwards). A [*normal map*](#user-content-normal-map) is read against it. Not "going off on a
-tangent".<sup>[[3]](#user-content-sources)</sup>
+A *tangent* is a direction along the surface, sideways rather than outwards, that follows the left-to-right axis of
+the texture. A [*normal map*](#user-content-normal-map) is read against it. It has nothing to do with "going off
+on a tangent".<sup>[[3]](#user-content-sources)</sup>
 
 Read more: [MikkTSpace](https://github.com/mmikk/MikkTSpace).
 
 ### *frame*
 
-The *tangent frame*: three directions at each point of the surface, used to read a *normal map*. They are the
-*normal* (outwards), the [*tangent*](#user-content-tangent) (sideways) and the bitangent (sideways the other way). Not a frame of animation or
-a picture frame.<sup>[[3]](#user-content-sources)</sup>
+*Frame* is short for *tangent frame*: the three directions at each point of the surface that a *normal map* is read
+against. They are the *normal*, which points outwards, and two sideways directions: the
+[*tangent*](#user-content-tangent), and the bitangent, which runs the other way. It isn't a frame of animation or a
+picture frame.<sup>[[3]](#user-content-sources)</sup>
 
 ### *bake*
 
-To work something out once and store it. *Baking* a *normal map* records detail from a detailed model into an image;
-*baking* a [*shape*](#user-content-shape) into a mesh makes it permanent. Not cooking.
+To *bake* something is to work it out once and store the result. *Baking* a *normal map* records detail from a
+detailed model into an image; *baking* a [*shape*](#user-content-shape) into a mesh makes it permanent. It has
+nothing to do with cooking.
 
 Read more: [Blender manual, Render Baking](https://docs.blender.org/manual/en/5.1/render/cycles/baking.html).
 
 ### *shape*
 
-A *blend shape*: a saved change to the mesh that you can turn on and off, or part-way (its [*weight*](#user-content-weight)), like a mouth *shape*, a blink or
-a body change. Blender calls them *shape keys*; Unity calls them *blend shapes*. Not "shape" as in the outline of
+On these pages, a *shape* means a *blend shape*: a saved change to the mesh, like a mouth *shape*, a blink or a body
+change. You can turn it on and off, or part of the way on with its [*weight*](#user-content-weight). Blender calls
+them *shape keys*; Unity calls them *blend shapes*. The word doesn't mean "shape" as in the outline of
 something.<sup>[[4]](#user-content-sources)[[5]](#user-content-sources)</sup>
 
-Read more: [Blender manual, Shape keys](https://docs.blender.org/manual/en/5.1/animation/shape_keys/introduction.html) and [Unity manual, Blend shapes](https://docs.unity3d.com/2022.3/Documentation/Manual/BlendShapes.html).
+Read more: [Blender manual, Shape keys](https://docs.blender.org/manual/en/5.1/animation/shape_keys/introduction.html)
+and [Unity manual, Blend shapes](https://docs.unity3d.com/2022.3/Documentation/Manual/BlendShapes.html).
 
 ### *weight*
 
-How far a *shape* is turned on: 0 to 100 in Unity, 0 to 1 (its **Value**) in Blender.<sup>[[4]](#user-content-sources)[[5]](#user-content-sources)</sup>
-Not heaviness, and not the bone weights from weight painting, which set how much each bone moves a vertex.
+A *shape*'s *weight* is how far it is turned on: 0 to 100 in Unity, and 0 to 1 in Blender, where it is called
+**Value**.<sup>[[4]](#user-content-sources)[[5]](#user-content-sources)</sup> It isn't heaviness, nor the bone
+weights from weight painting, which set how much each bone moves a vertex.
 
 Read more: [Unity manual, Blend shapes](https://docs.unity3d.com/2022.3/Documentation/Manual/BlendShapes.html).
 
 ### *basis*
 
-Blender's rest *shape*: the mesh with no other *shape* on. **Apply to Basis** makes a *shape* part of
-it.<sup>[[5]](#user-content-sources)</sup>
+The *basis* is Blender's rest *shape*: the mesh with no other *shape* turned on. **Apply to Basis** makes a *shape*
+part of it.<sup>[[5]](#user-content-sources)</sup>
 
-Read more: [Blender manual, Shape Keys panel](https://docs.blender.org/manual/en/5.1/animation/shape_keys/shape_keys_panel.html).
+Read more:
+[Blender manual, Shape Keys panel](https://docs.blender.org/manual/en/5.1/animation/shape_keys/shape_keys_panel.html).
 
 ### *face*
 
-One flat piece of a mesh, usually a triangle or a [quad](#user-content-quad-triangle-and-triangulating) (four-sided). Not an avatar's face.
+A *face* is one flat piece of a mesh, usually a triangle or a [quad](#user-content-quad-triangle-and-triangulating).
+It doesn't mean an avatar's face.
 
 Read more: [Blender manual, Mesh structure](https://docs.blender.org/manual/en/5.1/modeling/meshes/structure.html).
 
 ### *face corner*
 
-A [*face*](#user-content-face)'s corner at one vertex. One vertex can have a different *normal* for each *face* that meets
-there.<sup>[[1]](#user-content-sources)</sup>
+A *face corner* is a [*face*](#user-content-face)'s corner at one vertex. Where several *faces* meet at a vertex, each
+one has its own corner there, so the vertex can have a different *normal* for each of those
+*faces*.<sup>[[1]](#user-content-sources)</sup>
 
 ### *edge*
 
-The line between two neighbouring vertices of a mesh. Not the outer border of something.
+An *edge* is the line between two neighbouring vertices of a mesh. It isn't the outer border of something.
 
 Read more: [Blender manual, Mesh structure](https://docs.blender.org/manual/en/5.1/modeling/meshes/structure.html).
 
 ### *island*
 
-A *UV island*: one connected piece of a [UV](#user-content-uv) layout.
+*Island* is short for *UV island*: one connected piece of a [UV](#user-content-uv) layout.
 
-Read more: [Blender manual, UV unwrapping](https://docs.blender.org/manual/en/5.1/modeling/meshes/uv/unwrapping/introduction.html).
+Read more:
+[Blender manual, UV unwrapping](https://docs.blender.org/manual/en/5.1/modeling/meshes/uv/unwrapping/introduction.html).
 
 ### *seam*
 
-An [*edge*](#user-content-edge) where the UV layout cuts the surface apart, so the two sides lie in different places in the texture. A
-marking painted across a *seam* has to be painted on both sides. Not a sewn seam, though the idea is alike.
+A *seam* is an [*edge*](#user-content-edge) where the UV layout cuts the surface apart, so the two sides lie in
+different places in the texture. This means a marking painted across a *seam* has to be painted on both sides. It
+isn't a sewn seam, though the idea is alike.
 
 Read more: [Blender manual, Seams](https://docs.blender.org/manual/en/5.1/modeling/meshes/uv/unwrapping/seams.html).
 
 ### *material*
 
-The settings that say how part of a model looks: its [shader](https://docs.unity3d.com/2022.3/Documentation/Manual/shader-StandardShader.html) and its textures.<sup>[[6]](#user-content-sources)</sup> Not
-"material" as in fabric or stuff.
+A *material* is the set of settings that say how part of a model looks: its
+[shader](https://docs.unity3d.com/2022.3/Documentation/Manual/shader-StandardShader.html) and its
+textures.<sup>[[6]](#user-content-sources)</sup> It doesn't mean "material" as in fabric or stuff.
 
 Read more: [Unity manual, Materials](https://docs.unity3d.com/2022.3/Documentation/Manual/Materials.html).
 
@@ -101,42 +119,47 @@ Read more: [Unity manual, Materials](https://docs.unity3d.com/2022.3/Documentati
 
 ### mesh
 
-The surface of a 3D model: vertices joined into *faces*.
+A mesh is the surface of a 3D model: vertices joined into *faces*.
 
-Read more: [Blender manual, Mesh structure](https://docs.blender.org/manual/en/5.1/modeling/meshes/structure.html) and [Unity manual, Mesh asset](https://docs.unity3d.com/2022.3/Documentation/Manual/class-Mesh.html).
+Read more: [Blender manual, Mesh structure](https://docs.blender.org/manual/en/5.1/modeling/meshes/structure.html)
+and [Unity manual, Mesh asset](https://docs.unity3d.com/2022.3/Documentation/Manual/class-Mesh.html).
 
 ### vertex
 
-A point of a mesh (plural vertices). Vertices are joined into *faces*.
+A vertex is a point of a mesh; the plural is vertices. Vertices are joined into *faces*.
 
 ### quad, triangle and triangulating
 
-Four- and three-sided *faces*. Triangulating splits each quad into two triangles along one of its two diagonals.
+A quad is a four-sided *face*, and a triangle is a three-sided one. Triangulating splits each quad into two triangles
+along one of its two diagonals.
 
-Read more: [Blender manual, Triangulate Faces](https://docs.blender.org/manual/en/5.1/modeling/meshes/editing/face/triangulate_faces.html).
+Read more:
+[Blender manual, Triangulate Faces](https://docs.blender.org/manual/en/5.1/modeling/meshes/editing/face/triangulate_faces.html).
 
 ### UV
 
-The 2D layout that tells each point of the surface which pixel of a texture it uses.
+The UVs are the 2D layout that tells each point of the surface which pixel of a texture it uses.
 
-Read more: [Blender manual, UV unwrapping](https://docs.blender.org/manual/en/5.1/modeling/meshes/uv/unwrapping/introduction.html).
+Read more:
+[Blender manual, UV unwrapping](https://docs.blender.org/manual/en/5.1/modeling/meshes/uv/unwrapping/introduction.html).
 
 ### texel
 
-One pixel of a texture, as it lands on the surface.
+A texel is one pixel of a texture, as it lands on the surface.
 
 ### MikkTSpace
 
-The standard way to work out *tangents*, used by both Blender<sup>[[7]](#user-content-sources)</sup> and
-Unity.<sup>[[8]](#user-content-sources)</sup>
+MikkTSpace is the standard way to work out *tangents*. Both Blender<sup>[[7]](#user-content-sources)</sup> and
+Unity<sup>[[8]](#user-content-sources)</sup> use it.
 
 Read more: [MikkTSpace on GitHub](https://github.com/mmikk/MikkTSpace).
 
 ### FBX
 
-The model file format avatars are moved in from Blender to Unity.
+FBX is the model file format avatars are moved in from Blender to Unity.
 
-Read more: [Blender manual, FBX](https://docs.blender.org/manual/en/5.1/addons/import_export/scene_fbx.html) and [Unity manual, Importing a model](https://docs.unity3d.com/2022.3/Documentation/Manual/ImportingModelFiles.html).
+Read more: [Blender manual, FBX](https://docs.blender.org/manual/en/5.1/addons/import_export/scene_fbx.html) and
+[Unity manual, Importing a model](https://docs.unity3d.com/2022.3/Documentation/Manual/ImportingModelFiles.html).
 
 ## Sources
 
