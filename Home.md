@@ -11,3 +11,9 @@ Every article starts with the short version. Read on only if you want the detail
     setting does with it.
   - [Checking your own avatar](Checking-Your-Avatar): how to see whether your shapes are affected.
   - [How we tested it](How-We-Tested-Blend-Shapes): the method, the numbers and what we did not test.
+- [Normal maps that light differently in Unity](Normal-Maps-and-Tangents): why a baked normal map can show creases in
+  Unity that Blender doesn't, and how to bake so it matches.
+  - [Normal-map tangents in detail](Normal-Map-Tangents-in-Detail): where the tangent frame comes from, and every bake,
+    export and Unity setting we tried.
+  - [Baking normal maps for Unity](Baking-Normal-Maps-for-Unity): the steps in Blender and Unity, and how to check.
+  - [How we tested it](How-We-Tested-Normal-Maps): the method, the checks and what we did not test.
