@@ -75,6 +75,22 @@ levels. The **widest band** is the longest run of one value down the gradient. F
 sampled values by the *emission* strength and converted them to the 8-bit levels an sRGB screen shows, on black and
 without tone mapping. The **jump** is the biggest gap between those levels, so 1 is as smooth as a screen can be.
 
+## A 32-bit EXR against a 16-bit one
+
+Files e and f are the same *bake* saved as **Float (Half)** and **Float (Full)**, and we compared them, reading each
+saved file's header to see what Blender really wrote. Setting **File Format** to **OpenEXR (.exr)** in **Image → Save
+As...**, through the setting the dialog itself uses, gave **Float (Half)** when Blender had first suggested a 16-bit
+PNG, as it does for a 32-bit float image, and **Float (Full)** when it had suggested an 8-bit PNG, as it does for an
+8-bit image. Choosing **OpenEXR (.exr)** as the render output's **File Format** also gave **Float (Full)**. Blender's
+code keeps the depth when OpenEXR allows it, and otherwise tries 32-bit first.<sup>[[5]](#user-content-sources)</sup>
+
+In Unity, both files came out of the default BC6H alike, apart from 104 of the region's 394,240 texels, which differed
+by about 0.00006 at most. With **RGBA Float** or **R Float**, the 32-bit file was exact and the 16-bit one was within
+about 0.000015, yet both gave a jump of 1 at strengths 1 and 4. **R Float** kept only the red channel. At 2048 × 2048,
+Unity's Inspector showed 85.3 MB for **RGBA Float** and 21.3 MB for **R Float**, the same for both files. Unity gave no
+warning for either file. On disk, the 32-bit file was about 7 times the size of the 16-bit one: 10.0 MB against 1.4 MB
+at 1024 × 1024, in Unity's units.
+
 ## Checks: the clean ramp and the counter's controls
 
 - **The counter.** On a known-smooth float ramp of 1024 texels, it found 1024 levels. On known-banded 8-bit ramps from
@@ -92,9 +108,9 @@ without tone mapping. The **jump** is the biggest gap between those levels, so 1
 ## What we did not test
 
 - **Android and Quest.** We have no Quest, and Unity here has no Android build support. Android uses other formats,
-  such as ASTC and ETC.<sup>[[5]](#user-content-sources)</sup>
+  such as ASTC and ETC.<sup>[[6]](#user-content-sources)</sup>
 - **Substance 3D Painter,** which isn't installed, so its *dithering* is from Adobe's documentation
-  only.<sup>[[6]](#user-content-sources)</sup>
+  only.<sup>[[7]](#user-content-sources)</sup>
 - **Other Unity versions, graphics APIs and graphics cards.** Ours decodes sRGB coarsely near white, and others may
   differ.
 - **Real avatars and VRChat itself.** The Standard shader stood in for an avatar's shader, and we didn't compare
@@ -118,5 +134,11 @@ Back: [Why use 16-bit EXR for smooth gradients](Why-Use-16-bit-EXR-for-Smooth-Gr
    [`image_save.cc`](https://github.com/blender/blender/blob/v5.3.0/source/blender/blenkernel/intern/image_save.cc).
 4. Unity Manual (2022.3): [Texture Import Settings](https://docs.unity3d.com/2022.3/Documentation/Manual/class-TextureImporter.html),
    the table of default formats for Windows, Linux and macOS.
-5. Unity Manual (2022.3): [Recommended and supported texture formats, by platform](https://docs.unity3d.com/2022.3/Documentation/Manual/class-TextureImporterOverride.html).
-6. Adobe, Substance 3D Painter: [Export settings](https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/export/export-window/export-settings).
+5. Blender 5.3 source: `BKE_image_format_set` keeps a usable depth
+   ([`image_format.cc` L152-L158](https://github.com/blender/blender/blob/v5.3.0/source/blender/blenkernel/intern/image_format.cc#L152-L158)),
+   OpenEXR allows 16 and 32 bits
+   ([L398-L399](https://github.com/blender/blender/blob/v5.3.0/source/blender/blenkernel/intern/image_format.cc#L398-L399)),
+   and the first valid depth tried is 32
+   ([L435-L452](https://github.com/blender/blender/blob/v5.3.0/source/blender/blenkernel/intern/image_format.cc#L435-L452)).
+6. Unity Manual (2022.3): [Recommended and supported texture formats, by platform](https://docs.unity3d.com/2022.3/Documentation/Manual/class-TextureImporterOverride.html).
+7. Adobe, Substance 3D Painter: [Export settings](https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/export/export-window/export-settings).

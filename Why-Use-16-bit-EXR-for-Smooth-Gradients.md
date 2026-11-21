@@ -70,6 +70,16 @@ All of these come from our tests, except the note on transparency.<sup>[[1]](#us
   BC6H or at **RGBA Half**. With **Format** set to **R 16 bit** or **RGBA 64 bit**, though, Unity stores the values
   sRGB-encoded and the graphics card doesn't decode them, so the darks come out several times too bright. Untick it
   first.
+- **Baking into an 8-bit image.** If you leave **32-bit Float** unticked in **Image → New...**, the *bake* is stored
+  with 8-bit steps, and saving it as an EXR can't bring back levels it never had. A sign of this is that when you set
+  **File Format** to **OpenEXR (.exr)** in **Image → Save As...**, Blender sets **Color Depth** to **Float (Full)**
+  rather than **Float (Half)**.
+- **Float (Full), or a 32-bit format in Unity.** Blender also sets **Float (Full)** when you choose **OpenEXR (.exr)**
+  as the render output's **File Format**. Unity imports a 32-bit EXR without any warning, but by default it stores it
+  just as it stores a 16-bit one, as BC6H, so the extra bits only make the file several times larger. **RGBA Float**
+  keeps all 32 bits, and so does **R Float**, but only in the red channel, so it suits a one-channel mask only. They
+  cost 85.3 MB and 21.3 MB for a 2048 × 2048 texture, and in our test they measured no smoother on screen than the
+  16-bit file.
 - **Compression set to None.** An EXR then becomes **RGBA Half**, at 8 times the memory of BC6H. At 2048 × 2048, that
   is more than VRChat's whole Excellent limit for a PC avatar.<sup>[[6]](#user-content-sources)</sup>
 - **A 16-bit PNG on its own.** Unity gives it 8-bit formats unless you choose a 16-bit **Format**, and even then only
