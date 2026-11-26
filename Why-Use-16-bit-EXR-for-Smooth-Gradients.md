@@ -64,12 +64,16 @@ read the mask from red.<sup>[[1]](#user-content-sources)</sup>
 
 All of these come from our tests, except the note on transparency.<sup>[[1]](#user-content-sources)</sup>
 
-- **A Non-Color PNG at Unity's defaults.** Unity ticks **sRGB (Color Texture)** for every PNG and EXR it imports,
-  which makes a Non-Color PNG far too dark, so untick it for Non-Color files.
-- **sRGB (Color Texture) with R 16 bit or RGBA 64 bit.** It's ticked for an EXR too, which is harmless at the default
-  BC6H or at **RGBA Half**. With **Format** set to **R 16 bit** or **RGBA 64 bit**, though, Unity stores the values
-  sRGB-encoded and the graphics card doesn't decode them, so the darks come out several times too bright. Untick it
-  first.
+- **A Non-Color PNG at Unity's defaults.** Unity ticks **sRGB (Color Texture)** for every PNG it imports, which makes
+  a Non-Color PNG far too dark, so untick it for Non-Color files.
+- **An EXR at R 16 bit or RGBA 64 bit.** For an EXR, Unity's Inspector hides **sRGB (Color Texture)**, but the setting
+  is still on. That's harmless at the default BC6H, at **RGBA Half** and at **R Float**. With **Format** set to **R 16
+  bit** or **RGBA 64 bit**, though, Unity stores the values sRGB-encoded and the graphics card doesn't decode them, so
+  the darks come out several times too bright. The Inspector shows no box that you could untick. So for an EXR, leave
+  **Format** at **Automatic**. If you need it uncompressed, **RGBA Half** keeps a 16-bit EXR exactly, for the same
+  memory as **RGBA 64 bit**, which is 8 times that of BC6H. **R Float** keeps one channel exactly, at twice the memory
+  of **R 16 bit**. For a mask at **R 16 bit**, use the 16-bit PNG in
+  [For a single soft mask](#user-content-for-a-single-soft-mask), because Unity shows the box for a PNG.
 - **Baking into an 8-bit image.** If you leave **32-bit Float** unticked in **Image → New...**, the *bake* is stored
   with 8-bit steps, and saving it as an EXR can't bring back levels it never had. A sign of this is that when you set
   **File Format** to **OpenEXR (.exr)** in **Image → Save As...**, Blender sets **Color Depth** to **Float (Full)**
@@ -187,7 +191,7 @@ Quality** (BC7), against 5.3 MB for the EXR as BC6H, by our arithmetic.<sup>[[1]
 
 ## On Quest and Android: what the docs say (untested)
 
-We have no Quest and no Android build support, so this section comes from the documentation only. Android has no BC6H:
+We have no Quest and didn't build for Android, so this section comes from the documentation only. Android has no BC6H:
 for HDR textures such as an EXR, Unity's only compressed format there is ASTC HDR, which needs device support. Without
 it, Unity decompresses the texture at run time to RGB9e5 or **RGBA Half**, depending on alpha, though a footnote on
 the same page says RGB9e5 only.<sup>[[9]](#user-content-sources)</sup> By our arithmetic, at 1024 × 1024 with mipmaps,
@@ -223,9 +227,11 @@ light, where 1 is white.<sup>[[1]](#user-content-sources)</sup> "Levels" counts 
   [How we tested it](How-We-Tested-16-bit-EXR) gives every file's steps and band widths.
 - **BC6H's worst error** in the darkest band, from 0.0002 to 0.0005, was about 1 % of the value, against 34 % for the
   uncompressed 8-bit sRGB file and 100 % under DXT1. Its jump stayed at 1 up to strength 32.
-- **Mismatched settings.** A Non-Color PNG with **sRGB (Color Texture)** ticked samples 0.05 as 0.004. An EXR at **R
-  16 bit** or **RGBA 64 bit** with it ticked samples 0.05 as 0.247, about 5 times too bright, because Unity stores
-  sRGB-encoded values in those formats and the graphics card doesn't decode them.
+- **Mismatched settings.** We measured these on separate test images rather than the *bake*, as
+  [How we tested it](How-We-Tested-16-bit-EXR) describes. A Non-Color PNG with **sRGB (Color Texture)** ticked
+  samples 0.05 as 0.004. An EXR at **R 16 bit** or **RGBA 64 bit**, with that setting on and hidden, samples 0.05 as
+  0.248, about 5 times too bright, because Unity stores sRGB-encoded values in those formats and the graphics card
+  doesn't decode them.
 - **Near white,** above 0.9, the files' largest step is 0.0089 for 8-bit sRGB and 0.0039 for Non-Color, while below
   0.05 it is 0.0017 against 0.0039.
 

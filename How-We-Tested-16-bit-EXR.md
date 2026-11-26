@@ -7,7 +7,8 @@ saved the *bake* in six ways, imported each file into Unity 2022.3.22f1 with dif
 the graphics card samples. Then we counted how many levels each version keeps in the dark part of the gradient, and how
 big its steps are.** Unity 2022.3.22f1 is VRChat's supported Unity version.<sup>[[1]](#user-content-sources)</sup>
 Unity ran in batch mode on Windows, with Direct3D11 and linear colour space, in a new project holding only our test
-scripts. We used no avatar files, and all numbers on this page are ours unless a source says otherwise.
+scripts. The later sRGB check, item 6 below, ran the same way on Linux, with OpenGL and linear
+colour space. We used no avatar files, and all numbers on this page are ours unless a source says otherwise.
 
 ## What we built: a glowing stripe over a matte panel
 
@@ -57,8 +58,9 @@ made for the memory figures, repeat each texel of the 1024 files 2 × 2, so they
 ## How Unity read the files back
 
 1. **Import.** For each file and setting, we changed the import settings, reimported, and recorded Unity's format.
-   Fresh imports had **sRGB (Color Texture)** ticked for PNG and EXR alike, with **Format** on **Automatic**,
-   **Compression** on **Normal Quality** and **Max Size** at 2048. Every format matched Unity's table,<sup>[[4]](#user-content-sources)</sup> and
+   Fresh imports had **Format** on **Automatic**, **Compression** on **Normal Quality**, **Max Size** at 2048 and
+   **sRGB (Color Texture)** on, for PNG and EXR alike, though for an EXR the Inspector hides **sRGB (Color Texture)**
+   (item 6). Every format matched Unity's table,<sup>[[4]](#user-content-sources)</sup> and
    a 16-bit PNG got the same formats as an 8-bit one.
 2. **Read-back.** A small shader read every texel at full size, unfiltered, into a 32-bit float render target, which we
    copied back and flipped, since Unity stores it bottom-up.
@@ -70,6 +72,17 @@ made for the memory figures, repeat each texel of the 1024 files 2 × 2, so they
    size Unity's Inspector shows, such as 5.3 MB for BC6H.
 5. **Labels.** We read the on-screen names on the main page from Unity itself: the **Format** lists, the format text
    under the preview, and how the Inspector prints sizes.
+6. **The hidden sRGB setting.** We later repeated the sRGB check in Unity 2022.3.22f1 on Linux, with a small 16-bit
+   EXR and an 8-bit PNG that a script wrote, each a row of flat grey patches, one of them 0.05. Unity reported the EXR
+   as an [HDR](https://docs.unity3d.com/2022.3/Documentation/Manual/ImportingTextures.html#HDRTextures) file and the PNG as not,
+   and both came in with **sRGB (Color Texture)** on. The Inspector draws that setting only when none of the selected
+   files is HDR,<sup>[[5]](#user-content-sources)</sup> and in each of three runs, the Inspector's own check, which we
+   called from a script, chose to hide it for the EXR, alone or selected with the PNG, and to show it for the PNG
+   alone. With **Format** at **R 16 bit**, the EXR's 0.05 was stored as 16,238 of 65,535 and sampled as 0.248. With
+   the setting turned off by a script, it sampled as 0.04999. On Windows, the clean ramp from 0 to 0.05, described
+   [below](#user-content-checks-the-clean-ramp-and-the-counters-controls), had come out as 0.248 at its 0.05 too, at
+   **R 16 bit** and at **RGBA 64 bit**. At BC6H and **RGBA Half**, on the *bake* and the clean ramp, and at **R Float**,
+   on the *bake*, the setting made no difference: the read-backs were byte-identical with it on and off.
 
 ## How we counted levels and steps
 
@@ -85,7 +98,7 @@ saved file's header to see what Blender really wrote. Setting **File Format** to
 As...**, through the setting the dialog itself uses, gave **Float (Half)** when Blender had first suggested a 16-bit
 PNG, as it does for a 32-bit float image, and **Float (Full)** when it had suggested an 8-bit PNG, as it does for an
 8-bit image. Choosing **OpenEXR (.exr)** as the render output's **File Format** also gave **Float (Full)**. Blender's
-code keeps the depth when OpenEXR allows it, and otherwise tries 32-bit first.<sup>[[5]](#user-content-sources)</sup>
+code keeps the depth when OpenEXR allows it, and otherwise tries 32-bit first.<sup>[[6]](#user-content-sources)</sup>
 
 In Unity, both files came out of the default BC6H alike, apart from 104 of the region's 394,240 texels, which differed
 by about 0.00006 at most. With **RGBA Float** or **R Float**, the 32-bit file was exact and the 16-bit one was within
@@ -110,12 +123,12 @@ at 1024 × 1024, in Unity's units.
 
 ## What we did not test
 
-- **Android and Quest.** We have no Quest, and Unity here has no Android build support. Android uses other formats,
-  such as ASTC and ETC.<sup>[[6]](#user-content-sources)</sup>
+- **Android and Quest.** We have no Quest, and we didn't build for Android. Android uses other formats,
+  such as ASTC and ETC.<sup>[[7]](#user-content-sources)</sup>
 - **Substance 3D Painter,** which isn't installed, so its *dithering* is from Adobe's documentation
-  only.<sup>[[7]](#user-content-sources)</sup>
-- **Other Unity versions, graphics APIs and graphics cards.** Ours decodes sRGB coarsely near white, and others may
-  differ.
+  only.<sup>[[8]](#user-content-sources)</sup>
+- **Other Unity versions, graphics APIs and graphics cards.** Apart from the sRGB check in item 6, every Unity run
+  used one graphics card with Direct3D11. That card decodes sRGB coarsely near white, and others may differ.
 - **Real avatars and VRChat itself.** The Standard shader stood in for an avatar's shader, and we didn't compare
   Unity's memory figures with VRChat's Texture Memory stat.
 - **Bloom,** since we brightened the *emission* by multiplying it, and **a viewing test**: we judged visibility from the
@@ -137,11 +150,14 @@ Back: [Why use 16-bit EXR for smooth gradients](Why-Use-16-bit-EXR-for-Smooth-Gr
    [`image_save.cc`](https://github.com/blender/blender/blob/v5.3.0/source/blender/blenkernel/intern/image_save.cc).
 4. Unity Manual (2022.3): [Texture Import Settings](https://docs.unity3d.com/2022.3/Documentation/Manual/class-TextureImporter.html),
    the table of default formats for Windows, Linux and macOS.
-5. Blender 5.3 source: `BKE_image_format_set` keeps a usable depth
+5. Unity's C# reference source, 2022.3.22f1: the Inspector draws **sRGB (Color Texture)** only when no selected
+   file is HDR ([`TextureImporterInspector.cs` L965-L971](https://github.com/Unity-Technologies/UnityCsReference/blob/babc05f171b53c8a6c3f34cc080e950c9b50eb71/Editor/Mono/ImportSettings/TextureImporterInspector.cs#L965-L971)), counting HDR files with
+   `IsSourceTextureHDR` ([L1625-L1641](https://github.com/Unity-Technologies/UnityCsReference/blob/babc05f171b53c8a6c3f34cc080e950c9b50eb71/Editor/Mono/ImportSettings/TextureImporterInspector.cs#L1625-L1641)).
+6. Blender 5.3 source: `BKE_image_format_set` keeps a usable depth
    ([`image_format.cc` L152-L158](https://github.com/blender/blender/blob/v5.3.0/source/blender/blenkernel/intern/image_format.cc#L152-L158)),
    OpenEXR allows 16 and 32 bits
    ([L398-L399](https://github.com/blender/blender/blob/v5.3.0/source/blender/blenkernel/intern/image_format.cc#L398-L399)),
    and the first valid depth tried is 32
    ([L435-L452](https://github.com/blender/blender/blob/v5.3.0/source/blender/blenkernel/intern/image_format.cc#L435-L452)).
-6. Unity Manual (2022.3): [Recommended and supported texture formats, by platform](https://docs.unity3d.com/2022.3/Documentation/Manual/class-TextureImporterOverride.html).
-7. Adobe, Substance 3D Painter: [Export settings](https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/export/export-window/export-settings).
+7. Unity Manual (2022.3): [Recommended and supported texture formats, by platform](https://docs.unity3d.com/2022.3/Documentation/Manual/class-TextureImporterOverride.html).
+8. Adobe, Substance 3D Painter: [Export settings](https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/export/export-window/export-settings).
